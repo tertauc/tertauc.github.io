@@ -9,7 +9,18 @@
     <script src="assets/theme-init.js"></script>
     <link rel="stylesheet" href="assets/style.css">
 </head>
-<body data-page-node-id="BM6v9QU9ykHOJ0KP6hrWCl">
+<body class="gate-open" data-page-node-id="BM6v9QU9ykHOJ0KP6hrWCl">
+
+    <!-- 入场警示弹窗 -->
+    <div class="gate-overlay" id="gateOverlay" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+        <div class="gate-card" id="gateCard">
+            <p class="gate-title" id="gateTitle">华佗扫了大码了 招了点人就摆起臭架子，踩着人民上去了 开服老玩家都敢踢 扫了亲娘了</p>
+            <div class="gate-actions">
+                <button class="gate-btn gate-btn--agree" id="gateAgree" type="button">我同意，华佗确是码撕了</button>
+                <button class="gate-btn gate-btn--deny" id="gateDeny" type="button">不不不，华佗无疑是一个老好人</button>
+            </div>
+        </div>
+    </div>
 
     <!-- 入场虚化（JS 会在动画结束后移除） -->
     <div class="enter-veil" aria-hidden="true"></div>
@@ -156,5 +167,6 @@
     </div>
 
     <script src="assets/script.js"></script>
+    <script src="assets/gate.js"></script>
 </body>
 </html>
