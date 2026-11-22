@@ -8,23 +8,7 @@
 <title>NREL · 淂纛羙秹</title>
 <meta id="meta-theme-color" name="theme-color" content="#ffffff">
 <link rel="icon" href="../../assets/images/avatar.png" type="image/png">
-<script>
-  /* 首帧绘制前确定主题，避免深浅色切换时闪烁（FOUC） */
-  (function () {
-    var KEY = "theme-preference";
-    var mode = "auto";
-    try {
-      var saved = localStorage.getItem(KEY);
-      if (saved === "light" || saved === "dark" || saved === "auto") mode = saved;
-    } catch (e) {}
-    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var dark = mode === "dark" || (mode === "auto" && prefersDark);
-    var root = document.documentElement;
-    root.setAttribute("data-theme", dark ? "dark" : "light");
-    root.setAttribute("data-theme-mode", mode);
-    root.classList.add("js");
-  })();
-</script>
+<script src="../../assets/js/theme-init.js"></script>
 <link rel="stylesheet" href="../../assets/css/styles.css">
 <style>
   /* =========================================================
@@ -427,17 +411,9 @@
 
     <!-- 主题切换：自动 → 浅色 → 深色 循环 -->
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题">
-      <svg class="theme-icon" data-mode="auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <rect x="2.5" y="4" width="19" height="13" rx="2.5"/>
-        <path d="M8.5 20.5h7M12 17v3.5"/>
-      </svg>
-      <svg class="theme-icon" data-mode="light" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="12" r="4.2"/>
-        <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"/>
-      </svg>
-      <svg class="theme-icon" data-mode="dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>
-      </svg>
+      <span class="icon theme-icon icon-theme-auto" data-mode="auto" aria-hidden="true"></span>
+      <span class="icon theme-icon icon-theme-light" data-mode="light" aria-hidden="true"></span>
+      <span class="icon theme-icon icon-theme-dark" data-mode="dark" aria-hidden="true"></span>
     </button>
   </div>
 </header>
@@ -446,9 +422,7 @@
   <section class="nrel-hero reveal">
     <div class="wrap">
       <a class="back-link" href="../">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 12H6M11 5.5 4.5 12l6.5 6.5"/>
-        </svg>
+        <span class="icon icon-back" aria-hidden="true"></span>
         <span>返回</span>
       </a>
 
@@ -457,7 +431,7 @@
           <span class="nrel-badge">轻量 · 终端 · 开源</span>
 
           <div class="nrel-title">
-            <img class="nrel-icon" src="../../assets/images/nrel.svg" alt="NREL 图标" width="78" height="78">
+            <img class="nrel-icon" src="../../assets/images/icon-nrel.svg" alt="NREL 图标" width="78" height="78">
             <div>
               <h1>NREL</h1>
               <p>运行在命令行里的轻量 Minecraft 启动器</p>

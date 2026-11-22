@@ -8,23 +8,14 @@
 <title>工具 · 淂纛羙秹</title>
 <meta id="meta-theme-color" name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/images/avatar.png" type="image/png">
+<script src="../assets/js/theme-init.js"></script>
 <script>
-  /* 首帧绘制前确定主题，避免深浅色切换时闪烁（FOUC） */
+  /* 视图选择：首帧前恢复，避免闪烁 */
   (function () {
-    var KEY = "theme-preference";
-    var mode = "auto";
     try {
-      var saved = localStorage.getItem(KEY);
-      if (saved === "light" || saved === "dark" || saved === "auto") mode = saved;
-    } catch (e) {}
-    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var dark = mode === "dark" || (mode === "auto" && prefersDark);
-    var root = document.documentElement;
-    root.setAttribute("data-theme", dark ? "dark" : "light");
-    root.setAttribute("data-theme-mode", mode);
-    root.classList.add("js");
-    try {
-      if (localStorage.getItem("tools-view") === "list") root.setAttribute("data-view", "list");
+      if (localStorage.getItem("tools-view") === "list") {
+        document.documentElement.setAttribute("data-view", "list");
+      }
     } catch (e) {}
   })();
 </script>
@@ -60,17 +51,9 @@
 
     <!-- 主题切换：自动 → 浅色 → 深色 循环 -->
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题">
-      <svg class="theme-icon" data-mode="auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <rect x="2.5" y="4" width="19" height="13" rx="2.5"/>
-        <path d="M8.5 20.5h7M12 17v3.5"/>
-      </svg>
-      <svg class="theme-icon" data-mode="light" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="12" r="4.2"/>
-        <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"/>
-      </svg>
-      <svg class="theme-icon" data-mode="dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>
-      </svg>
+      <span class="icon theme-icon icon-theme-auto" data-mode="auto" aria-hidden="true"></span>
+      <span class="icon theme-icon icon-theme-light" data-mode="light" aria-hidden="true"></span>
+      <span class="icon theme-icon icon-theme-dark" data-mode="dark" aria-hidden="true"></span>
     </button>
   </div>
 </header>
@@ -79,9 +62,7 @@
   <div class="wrap">
     <section class="tools-hero">
       <a class="back-link" href="../">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M19 12H5M11 18l-6-6 6-6"/>
-        </svg>
+        <span class="icon icon-arrow-left" aria-hidden="true"></span>
         返回
       </a>
       <div class="tools-head">
@@ -89,21 +70,11 @@
 
         <div class="view-switch" role="group" aria-label="切换工具视图">
           <button class="view-btn" type="button" data-view-btn="grid" aria-pressed="true" title="卡片视图（一行 3 个）">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/>
-              <rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/>
-              <rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/>
-              <rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>
-            </svg>
+            <span class="icon icon-view-grid" aria-hidden="true"></span>
             卡片
           </button>
           <button class="view-btn" type="button" data-view-btn="list" aria-pressed="false" title="列表视图">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M8 6h12M8 12h12M8 18h12"/>
-              <circle cx="4.2" cy="6" r="1.1" fill="currentColor" stroke="none"/>
-              <circle cx="4.2" cy="12" r="1.1" fill="currentColor" stroke="none"/>
-              <circle cx="4.2" cy="18" r="1.1" fill="currentColor" stroke="none"/>
-            </svg>
+            <span class="icon icon-view-list" aria-hidden="true"></span>
             列表
           </button>
         </div>
@@ -114,16 +85,27 @@
       <div class="projects-grid">
         <a class="pcard" href="full-clock/">
           <span class="pcard-icon" aria-hidden="true">
-            <img src="../assets/images/clock.svg" alt="" width="46" height="46">
+            <img src="../assets/images/icon-clock.svg" alt="" width="46" height="46">
           </span>
           <span class="pcard-title">全屏时钟</span>
-          <svg class="pcard-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7M9 7h8v8"/>
-          </svg>
+          <span class="icon pcard-arrow icon-arrow-up-right" aria-hidden="true"></span>
           <span class="pcard-desc">全屏显示当前时间日期。</span>
           <span class="pcard-tags">
             <span class="tag">时间</span>
             <span class="tag">时钟</span>
+          </span>
+        </a>
+
+        <a class="pcard" href="online-js/">
+          <span class="pcard-icon" aria-hidden="true">
+            <img src="../assets/images/icon-js.svg" alt="" width="46" height="46">
+          </span>
+          <span class="pcard-title">JS 在线运行</span>
+          <span class="icon pcard-arrow icon-arrow-up-right" aria-hidden="true"></span>
+          <span class="pcard-desc">在浏览器中编写并执行 JavaScript，支持语法高亮与自动补全。</span>
+          <span class="pcard-tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">代码运行</span>
           </span>
         </a>
       </div>

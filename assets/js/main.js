@@ -44,7 +44,8 @@
     if (toggle) {
       var label = "主题：" + LABELS[mode] + "（点击切换）";
       toggle.setAttribute("aria-label", label);
-      toggle.title = label;
+      toggle.setAttribute("data-tooltip", label);
+      toggle.removeAttribute("title");
     }
   }
 

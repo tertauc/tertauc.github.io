@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="JavaScript 在线运行：语法高亮、自动补全，直接在浏览器中执行代码。">
+<meta name="author" content="淂纛羙秹">
+<title>JavaScript 在线运行 · 淂纛羙秹</title>
+<meta id="meta-theme-color" name="theme-color" content="#ffffff">
+<link rel="icon" href="../../assets/images/avatar.png" type="image/png">
+<script src="../../assets/js/theme-init.js"></script>
+<link rel="stylesheet" href="../../assets/css/styles.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../" aria-label="淂纛羙秹 首页">
+      <img class="brand-avatar" src="../../assets/images/avatar.png" alt="" width="30" height="30">
+      <span class="brand-name">淂纛羙秹</span>
+    </a>
+
+    <!-- 主题切换：自动 → 浅色 → 深色 循环 -->
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题">
+      <span class="icon theme-icon icon-theme-auto" data-mode="auto" aria-hidden="true"></span>
+      <span class="icon theme-icon icon-theme-light" data-mode="light" aria-hidden="true"></span>
+      <span class="icon theme-icon icon-theme-dark" data-mode="dark" aria-hidden="true"></span>
+    </button>
+  </div>
+</header>
+
+<div class="wrap tool-back">
+  <a class="back-link" href="../">
+    <span class="icon icon-back" aria-hidden="true"></span>
+    <span>返回</span>
+  </a>
+</div>
+
+<main id="main" class="js-main">
+  <div class="wrap">
+    <div class="js-head">
+      <div>
+        <h1>JavaScript 在线运行</h1>
+        <p>在浏览器里直接编写并执行 JavaScript。</p>
+      </div>
+      <span class="js-shortcut"><kbd>Tab</kbd> 补全</span>
+    </div>
+
+    <div class="console" id="console">
+      <div class="console-titlebar">
+        <span class="traffic-lights">
+          <button class="tl tl-close" id="tl-close" type="button" aria-label="关闭并返回上一页"></button>
+          <button class="tl tl-min" id="tl-min" type="button" aria-label="最小化"></button>
+          <button class="tl tl-max" id="tl-max" type="button" aria-label="最大化"></button>
+        </span>
+        <span class="console-title">JavaScript</span>
+        <span class="console-title-spacer" aria-hidden="true"></span>
+      </div>
+
+      <div class="console-log" id="console-log" role="log" aria-live="polite">
+        <div class="repl-line" id="repl-line">
+          <span class="console-prompt" id="prompt" aria-hidden="true">&gt;</span>
+          <div class="console-input-wrap">
+            <pre class="console-highlight" id="highlight" aria-hidden="true"></pre>
+            <input class="console-input" id="code" type="text" autocomplete="off"
+              autocapitalize="off" spellcheck="false"
+              placeholder="输入 JavaScript 代码" aria-label="输入 JavaScript 代码">
+          </div>
+        </div>
+      </div>
+
+      <div class="completion" id="completion" role="listbox" aria-label="代码补全" hidden></div>
+    </div>
+  </div>
+</main>
+
+<script src="../../assets/js/main.js" defer></script>
+<script src="app.js"></script>
+</body>
+</html>

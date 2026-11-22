@@ -8,23 +8,7 @@
 <title>淂纛羙秹</title>
 <meta id="meta-theme-color" name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/images/avatar.png" type="image/png">
-<script>
-  /* 首帧绘制前确定主题，避免深浅色切换时闪烁（FOUC） */
-  (function () {
-    var KEY = "theme-preference";
-    var mode = "auto";
-    try {
-      var saved = localStorage.getItem(KEY);
-      if (saved === "light" || saved === "dark" || saved === "auto") mode = saved;
-    } catch (e) {}
-    var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var dark = mode === "dark" || (mode === "auto" && prefersDark);
-    var root = document.documentElement;
-    root.setAttribute("data-theme", dark ? "dark" : "light");
-    root.setAttribute("data-theme-mode", mode);
-    root.classList.add("js");
-  })();
-</script>
+<script src="assets/js/theme-init.js"></script>
 <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
@@ -39,17 +23,9 @@
 
     <!-- 主题切换：自动 → 浅色 → 深色 循环 -->
     <button id="theme-toggle" class="theme-toggle" type="button" aria-label="切换主题">
-      <svg class="theme-icon" data-mode="auto" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <rect x="2.5" y="4" width="19" height="13" rx="2.5"/>
-        <path d="M8.5 20.5h7M12 17v3.5"/>
-      </svg>
-      <svg class="theme-icon" data-mode="light" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="12" r="4.2"/>
-        <path d="M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6"/>
-      </svg>
-      <svg class="theme-icon" data-mode="dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/>
-      </svg>
+      <span class="icon theme-icon icon-theme-auto" data-mode="auto" aria-hidden="true"></span>
+      <span class="icon theme-icon icon-theme-light" data-mode="light" aria-hidden="true"></span>
+      <span class="icon theme-icon icon-theme-dark" data-mode="dark" aria-hidden="true"></span>
     </button>
   </div>
 </header>
@@ -76,9 +52,7 @@
               <img src="assets/images/ender-ring-restorer.png" alt="" width="42" height="42">
             </span>
             <span class="project-title">Ender Ring Restorer</span>
-            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7M9 7h8v8"/>
-            </svg>
+            <span class="icon project-arrow icon-arrow-up-right" aria-hidden="true"></span>
           </span>
           <span class="project-desc">在 mc26.3+ 中恢复末地环状地形生成。</span>
           <span class="project-tags">
@@ -94,9 +68,7 @@
               <img src="assets/images/gunmu.png" alt="" width="42" height="42">
             </span>
             <span class="project-title">Gunmu</span>
-            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7M9 7h8v8"/>
-            </svg>
+            <span class="icon project-arrow icon-arrow-up-right" aria-hidden="true"></span>
           </span>
           <span class="project-desc">将 Minecraft 中所有原版资源替换成滚木。</span>
           <span class="project-tags">
@@ -108,12 +80,10 @@
         <a class="project" href="projects/nrel/">
           <span class="project-head">
             <span class="project-icon">
-              <img src="assets/images/nrel.svg" alt="" width="42" height="42">
+              <img src="assets/images/icon-nrel.svg" alt="" width="42" height="42">
             </span>
             <span class="project-title">NREL</span>
-            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7M9 7h8v8"/>
-            </svg>
+            <span class="icon project-arrow icon-arrow-up-right" aria-hidden="true"></span>
           </span>
           <span class="project-desc">运行在命令行里的轻量 Minecraft 启动器。</span>
           <span class="project-tags">
@@ -125,9 +95,7 @@
       </div>
       <a class="section-more" href="projects/">
         查看全部项目
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h13M13 6.5 18.5 12 13 17.5"/>
-        </svg>
+        <span class="icon icon-arrow-right" aria-hidden="true"></span>
       </a>
     </section>
 
@@ -138,12 +106,10 @@
         <a class="project" href="tools/full-clock/">
           <span class="project-head">
             <span class="project-icon">
-              <img src="assets/images/clock.svg" alt="" width="42" height="42">
+              <img src="assets/images/icon-clock.svg" alt="" width="42" height="42">
             </span>
             <span class="project-title">全屏时钟</span>
-            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7M9 7h8v8"/>
-            </svg>
+            <span class="icon project-arrow icon-arrow-up-right" aria-hidden="true"></span>
           </span>
           <span class="project-desc">全屏显示当前时间日期。</span>
           <span class="project-tags">
@@ -151,12 +117,25 @@
             <span class="tag">时钟</span>
           </span>
         </a>
+
+        <a class="project" href="tools/online-js/">
+          <span class="project-head">
+            <span class="project-icon">
+              <img src="assets/images/icon-js.svg" alt="" width="42" height="42">
+            </span>
+            <span class="project-title">JS 在线运行</span>
+            <span class="icon project-arrow icon-arrow-up-right" aria-hidden="true"></span>
+          </span>
+          <span class="project-desc">在浏览器中编写并执行 JavaScript，支持语法高亮与自动补全。</span>
+          <span class="project-tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">代码运行</span>
+          </span>
+        </a>
       </div>
       <a class="section-more" href="tools/">
         查看全部工具
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h13M13 6.5 18.5 12 13 17.5"/>
-        </svg>
+        <span class="icon icon-arrow-right" aria-hidden="true"></span>
       </a>
     </section>
   </div>

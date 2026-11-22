@@ -201,6 +201,29 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ========================= 主题按钮 ========================= */
+/* ========================= 外置 SVG 图标（遮罩着色） ========================= */
+.icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+.icon-check { --icon: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22m5 12.5 4.5 4.5L19 7.5%22/></svg>'); }
+.icon-download { --icon: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M12 4v9m0 0 3.5-3.5M12 13 8.5 9.5%22/><path d=%22M4.5 15.5v2.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2.5%22/></svg>'); }
+.icon-theme-auto { --icon: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><rect x=%222.5%22 y=%224%22 width=%2219%22 height=%2213%22 rx=%222.5%22/><path d=%22M8.5 20.5h7M12 17v3.5%22/></svg>'); }
+.icon-theme-light { --icon: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><circle cx=%2212%22 cy=%2212%22 r=%224.2%22/><path d=%22M12 2.6v2.2M12 19.2v2.2M4.4 4.4l1.6 1.6M18 18l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.4 19.6 6 18M18 6l1.6-1.6%22/></svg>'); }
+.icon-theme-dark { --icon: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z%22/></svg>'); }
+.icon-arrow-up-right { --icon: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M7 17 17 7M9 7h8v8%22/></svg>'); }
+.icon-arrow-left { --icon: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M19 12H5M11 18l-6-6 6-6%22/></svg>'); }
+.icon-arrow-right { --icon: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M5 12h13M13 6.5 18.5 12 13 17.5%22/></svg>'); }
+.icon-back { --icon: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M19 12H6M11 5.5 4.5 12l6.5 6.5%22/></svg>'); }
+.icon-chevron-down { --icon: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22m6.5 9.5 5.5 5.5 5.5-5.5%22/></svg>'); }
+.icon-view-grid { --icon: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><rect x=%223.5%22 y=%223.5%22 width=%227%22 height=%227%22 rx=%221.6%22/><rect x=%2213.5%22 y=%223.5%22 width=%227%22 height=%227%22 rx=%221.6%22/><rect x=%223.5%22 y=%2213.5%22 width=%227%22 height=%227%22 rx=%221.6%22/><rect x=%2213.5%22 y=%2213.5%22 width=%227%22 height=%227%22 rx=%221.6%22/></svg>'); }
+.icon-view-list { --icon: url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2224%22 height=%2224%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22M8 6h12M8 12h12M8 18h12%22/><circle cx=%224.2%22 cy=%226%22 r=%221.1%22 fill=%22%23000%22 stroke=%22none%22/><circle cx=%224.2%22 cy=%2212%22 r=%221.1%22 fill=%22%23000%22 stroke=%22none%22/><circle cx=%224.2%22 cy=%2218%22 r=%221.1%22 fill=%22%23000%22 stroke=%22none%22/></svg>'); }
+
 .theme-toggle {
   position: relative;
   width: 40px;
@@ -221,6 +244,65 @@ ul { margin: 0; padding: 0; list-style: none; }
   transform: translateY(-1px);
 }
 .theme-toggle:active { transform: translateY(0) scale(0.96); }
+
+/* 主题切换悬浮提示：自定义气泡，悬停片刻后淡入 */
+.theme-toggle::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  top: calc(100% + 12px);
+  right: -4px;
+  z-index: 60;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.42);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 13px;
+  z-index: 60;
+  width: 9px;
+  height: 9px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-top: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border-strong);
+  transform: rotate(45deg);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+}
+
+.theme-toggle:not([data-tooltip])::after,
+.theme-toggle:not([data-tooltip])::before { display: none; }
+
+.theme-toggle:hover::after,
+.theme-toggle:focus-visible::after {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: 0.65s;
+}
+.theme-toggle:hover::before,
+.theme-toggle:focus-visible::before {
+  opacity: 1;
+  transition-delay: 0.65s;
+}
 
 .theme-icon {
   position: absolute;
@@ -322,8 +404,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
 }
 .section-more:active { transform: scale(0.97); }
-.section-more svg { width: 15px; height: 15px; }
-.project-icon svg { width: 22px; height: 22px; }
+.section-more .icon { width: 15px; height: 15px; }
+.project-icon .icon { width: 22px; height: 22px; }
 
 @media (max-width: 860px) {
   .project-grid--pins { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -383,6 +465,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .project-title {
   font-size: 1.1rem;
   font-weight: 700;
+  min-width: 0;
+  white-space: nowrap;
 }
 
 .project-arrow {
@@ -543,7 +627,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   border-color: var(--border-strong);
   text-decoration: none;
 }
-.back-link svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.back-link .icon { width: 17px; height: 17px; flex: 0 0 auto; }
 
 /* 按钮脱离文档流后，为紧随其后的内容补回原来的垂直间距 */
 .back-link + * { margin-top: 46px; }
@@ -607,7 +691,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   transform: translateY(-2px);
   box-shadow: 0 14px 28px -14px var(--accent);
 }
-.modrinth-btn svg { width: 17px; height: 17px; }
+.modrinth-btn .icon { width: 17px; height: 17px; }
 
 /* 深色模式：亮字在深底上有光晕膨胀感，减弱标题描边并降低文字亮度，视觉上更细 */
 [data-theme="dark"] h1 { -webkit-text-stroke-width: 0.5px; }
@@ -731,7 +815,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .version-filter-option:hover { background: var(--accent-soft); }
 .version-filter-option[hidden] { display: none; }
 .version-filter-option.is-active { background: var(--accent-soft); }
-.version-filter-option svg {
+.version-filter-option .icon {
   width: 15px;
   height: 15px;
   flex: 0 0 auto;
@@ -742,7 +826,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: var(--accent);
   font-weight: 700;
 }
-.version-filter-option.is-selected svg { opacity: 1; }
+.version-filter-option.is-selected .icon { opacity: 1; }
 
 .versions {
   overflow: hidden;
@@ -831,7 +915,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   border-color: color-mix(in srgb, var(--accent) 35%, transparent);
   transform: translateY(-1px);
 }
-.v-download svg { width: 20px; height: 20px; }
+.v-download .icon { width: 20px; height: 20px; }
 
 /* ========================= 轻提示 ========================= */
 .toast {
@@ -939,7 +1023,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   cursor: pointer;
   transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
-.view-btn svg { width: 16px; height: 16px; }
+.view-btn .icon { width: 16px; height: 16px; }
 .view-btn:hover { color: var(--text); }
 .view-btn.is-active {
   color: var(--text);
@@ -997,6 +1081,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   grid-area: title;
   font-size: 1.08rem;
   font-weight: 700;
+  min-width: 0;
+  white-space: nowrap;
 }
 
 .pcard-desc {
@@ -1080,7 +1166,7 @@ html[data-view="list"] .pcard-tags {
   .pcard { padding: 18px 20px; }
   .view-switch { padding: 3px; }
   .view-btn { padding: 7px 13px; font-size: 0.83rem; }
-  .view-btn svg { width: 15px; height: 15px; }
+  .view-btn .icon { width: 15px; height: 15px; }
 }
 
 /* ========================= 无障碍：减少动效 ========================= */
