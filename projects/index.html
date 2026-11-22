@@ -28,7 +28,7 @@
       var savedView = localStorage.getItem("projects-view");
       if (savedView === "list" || savedView === "grid") view = savedView;
     } catch (e) {}
-    root.setAttribute("data-projects-view", view);
+    root.setAttribute("data-view", view);
     root.classList.add("js");
   })();
 </script>
@@ -58,175 +58,8 @@
     color: var(--text-muted);
   }
 
-  /* ---------- 视图切换 ---------- */
-  .view-switch {
-    display: inline-flex;
-    gap: 2px;
-    padding: 4px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-  }
-  .view-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 16px;
-    font: inherit;
-    font-size: 0.86rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    background: transparent;
-    border: 0;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-  }
-  .view-btn svg { width: 16px; height: 16px; }
-  .view-btn:hover { color: var(--text); }
-  .view-btn.is-active {
-    color: var(--text);
-    background: var(--surface);
-    box-shadow: var(--shadow);
-  }
-
-  /* ---------- 项目列表 ---------- */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-  }
-
-  .pcard {
-    display: grid;
-    grid-template-columns: 46px minmax(0, 1fr) 18px;
-    grid-template-areas:
-      "icon title arrow"
-      "desc desc desc"
-      "tags tags tags";
-    align-items: center;
-    gap: 12px 14px;
-    padding: 24px;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    transition: transform 0.22s ease, box-shadow 0.22s ease,
-      border-color 0.22s ease, background-color 0.3s ease;
-  }
-  .pcard:hover {
-    text-decoration: none;
-    transform: translateY(-3px);
-    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
-    box-shadow: var(--shadow-hover);
-  }
-
-  .pcard-icon {
-    grid-area: icon;
-    width: 46px;
-    height: 46px;
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--accent-soft);
-  }
-  .pcard-icon img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .pcard-title {
-    grid-area: title;
-    font-size: 1.08rem;
-    font-weight: 700;
-  }
-
-  .pcard-desc {
-    grid-area: desc;
-    align-self: start;
-    font-size: 0.94rem;
-    color: var(--text-muted);
-  }
-
-  .pcard-tags {
-    grid-area: tags;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    justify-self: start;
-  }
-
-  .pcard-arrow {
-    grid-area: arrow;
-    width: 18px;
-    height: 18px;
-    justify-self: end;
-    color: var(--text-muted);
-    transition: color 0.2s ease, transform 0.2s ease;
-  }
-  .pcard:hover .pcard-arrow {
-    color: var(--accent);
-    transform: translate(2px, -2px);
-  }
-
-  /* ---------- 列表视图 ---------- */
-  html[data-projects-view="list"] .projects-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-  html[data-projects-view="list"] .pcard {
-    grid-template-columns: 46px minmax(110px, 0.85fr) minmax(0, 1.5fr) auto 18px;
-    grid-template-areas: "icon title desc tags arrow";
-    gap: 14px 18px;
-    padding: 16px 22px;
-  }
-  html[data-projects-view="list"] .pcard-desc {
-    align-self: center;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-  }
-  html[data-projects-view="list"] .pcard-tags {
-    flex-wrap: nowrap;
-    justify-self: end;
-  }
-
-  /* ---------- 响应式 ---------- */
-  @media (max-width: 860px) {
-    .projects-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  }
-
-  @media (max-width: 780px) {
-    html[data-projects-view="list"] .pcard {
-      grid-template-columns: 46px minmax(0, 1fr) 18px;
-      grid-template-areas:
-        "icon title arrow"
-        "desc desc desc"
-        "tags tags tags";
-      gap: 12px 14px;
-      padding: 20px;
-    }
-    html[data-projects-view="list"] .pcard-desc {
-      align-self: start;
-      overflow: visible;
-      white-space: normal;
-      text-overflow: clip;
-    }
-    html[data-projects-view="list"] .pcard-tags {
-      flex-wrap: wrap;
-      justify-self: start;
-    }
-  }
-
   @media (max-width: 600px) {
     .projects-hero { padding: 28px 0 0; }
-    .projects-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .pcard { padding: 18px 20px; }
-    .view-switch { padding: 3px; }
-    .view-btn { padding: 7px 13px; font-size: 0.83rem; }
-    .view-btn svg { width: 15px; height: 15px; }
   }
 </style>
 </head>
@@ -366,7 +199,7 @@
     if (!buttons.length) return;
 
     function apply(view) {
-      root.setAttribute("data-projects-view", view);
+      root.setAttribute("data-view", view);
       Array.prototype.forEach.call(buttons, function (btn) {
         var active = btn.getAttribute("data-view-btn") === view;
         btn.classList.toggle("is-active", active);
@@ -382,7 +215,9 @@
       });
     });
 
-    apply(root.getAttribute("data-projects-view") || "grid");
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    apply(saved === "list" ? "list" : "grid");
   })();
 </script>
 </body>

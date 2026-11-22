@@ -23,13 +23,22 @@
     root.setAttribute("data-theme", dark ? "dark" : "light");
     root.setAttribute("data-theme-mode", mode);
     root.classList.add("js");
+    try {
+      if (localStorage.getItem("tools-view") === "list") root.setAttribute("data-view", "list");
+    } catch (e) {}
   })();
 </script>
 <link rel="stylesheet" href="../assets/css/styles.css">
 <style>
   .tools-hero { padding: 40px 0 4px; }
-  .tools-hero h1 {
-    margin-top: 14px;
+  .tools-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .tools-head h1 {
     font-size: clamp(2.1rem, 5vw, 2.9rem);
     font-weight: 800;
     letter-spacing: -0.03em;
@@ -75,23 +84,44 @@
         </svg>
         返回
       </a>
-      <h1>工具</h1>
+      <div class="tools-head">
+        <h1>工具</h1>
+
+        <div class="view-switch" role="group" aria-label="切换工具视图">
+          <button class="view-btn" type="button" data-view-btn="grid" aria-pressed="true" title="卡片视图（一行 3 个）">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/>
+              <rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/>
+              <rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/>
+              <rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>
+            </svg>
+            卡片
+          </button>
+          <button class="view-btn" type="button" data-view-btn="list" aria-pressed="false" title="列表视图">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 6h12M8 12h12M8 18h12"/>
+              <circle cx="4.2" cy="6" r="1.1" fill="currentColor" stroke="none"/>
+              <circle cx="4.2" cy="12" r="1.1" fill="currentColor" stroke="none"/>
+              <circle cx="4.2" cy="18" r="1.1" fill="currentColor" stroke="none"/>
+            </svg>
+            列表
+          </button>
+        </div>
+      </div>
     </section>
 
     <section class="section reveal" aria-label="工具列表">
-      <div class="project-grid project-grid--pins">
-        <a class="project" href="full-clock/">
-          <span class="project-head">
-            <span class="project-icon">
-              <img src="../assets/images/clock.svg" alt="" width="42" height="42">
-            </span>
-            <span class="project-title">全屏时钟</span>
-            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7M9 7h8v8"/>
-            </svg>
+      <div class="projects-grid">
+        <a class="pcard" href="full-clock/">
+          <span class="pcard-icon" aria-hidden="true">
+            <img src="../assets/images/clock.svg" alt="" width="46" height="46">
           </span>
-          <span class="project-desc">全屏显示当前时间日期。</span>
-          <span class="project-tags">
+          <span class="pcard-title">全屏时钟</span>
+          <svg class="pcard-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M9 7h8v8"/>
+          </svg>
+          <span class="pcard-desc">全屏显示当前时间日期。</span>
+          <span class="pcard-tags">
             <span class="tag">时间</span>
             <span class="tag">时钟</span>
           </span>
@@ -110,5 +140,35 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="../assets/js/main.js" defer></script>
+<script>
+  /* 工具视图：卡片 / 列表，选择持久化 */
+  (function () {
+    var root = document.documentElement;
+    var KEY = "tools-view";
+    var buttons = document.querySelectorAll("[data-view-btn]");
+    if (!buttons.length) return;
+
+    function apply(view) {
+      root.setAttribute("data-view", view);
+      Array.prototype.forEach.call(buttons, function (btn) {
+        var active = btn.getAttribute("data-view-btn") === view;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+
+    Array.prototype.forEach.call(buttons, function (btn) {
+      btn.addEventListener("click", function () {
+        var view = btn.getAttribute("data-view-btn");
+        try { localStorage.setItem(KEY, view); } catch (e) {}
+        apply(view);
+      });
+    });
+
+    var saved = null;
+    try { saved = localStorage.getItem(KEY); } catch (e) {}
+    apply(saved === "list" ? "list" : "grid");
+  })();
+</script>
 </body>
 </html>
