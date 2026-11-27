@@ -404,7 +404,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
 }
 .section-more:active { transform: scale(0.97); }
-.section-more .icon { width: 15px; height: 15px; }
+.section-more .icon { width: 15px; height: 15px; transition: transform 0.2s ease; }
+.section-more:hover .icon { transform: translateX(3px); }
 .project-icon .icon { width: 22px; height: 22px; }
 
 @media (max-width: 860px) {
@@ -627,7 +628,9 @@ ul { margin: 0; padding: 0; list-style: none; }
   border-color: var(--border-strong);
   text-decoration: none;
 }
-.back-link .icon { width: 17px; height: 17px; flex: 0 0 auto; }
+.back-link .icon { width: 17px; height: 17px; flex: 0 0 auto; transition: transform 0.2s ease; }
+.back-link:hover .icon-back,
+.back-link:hover .icon-arrow-left { transform: translateX(-3px); }
 
 /* 按钮脱离文档流后，为紧随其后的内容补回原来的垂直间距 */
 .back-link + * { margin-top: 46px; }
@@ -691,7 +694,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   transform: translateY(-2px);
   box-shadow: 0 14px 28px -14px var(--accent);
 }
-.modrinth-btn .icon { width: 17px; height: 17px; }
+.modrinth-btn .icon { width: 17px; height: 17px; transition: transform 0.2s ease; }
+.modrinth-btn:hover .icon { transform: translate(2px, -2px); }
 
 /* 深色模式：亮字在深底上有光晕膨胀感，减弱标题描边并降低文字亮度，视觉上更细 */
 [data-theme="dark"] h1 { -webkit-text-stroke-width: 0.5px; }
@@ -915,7 +919,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   border-color: color-mix(in srgb, var(--accent) 35%, transparent);
   transform: translateY(-1px);
 }
-.v-download .icon { width: 20px; height: 20px; }
+.v-download .icon { width: 20px; height: 20px; transition: transform 0.2s ease; }
+.v-download:hover .icon { transform: translateY(2px); }
 
 /* ========================= 轻提示 ========================= */
 .toast {

@@ -91,6 +91,53 @@
     padding-top: 40px;
   }
 
+  /* ---------- 全屏按钮：与返回按钮同款胶囊样式，固定在右上角 ---------- */
+  #fullscreen-toggle {
+    position: fixed;
+    top: calc(var(--header-h) + 14px);
+    right: max(24px, calc((100% - var(--maxw)) / 2 + 24px));
+    z-index: 45;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    padding: 7px 14px 7px 11px;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--text-muted);
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    backdrop-filter: saturate(180%) blur(10px);
+    -webkit-backdrop-filter: saturate(180%) blur(10px);
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  }
+  #fullscreen-toggle:hover {
+    color: var(--accent);
+    border-color: var(--border-strong);
+  }
+
+  .fs-icon {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  #fullscreen-toggle .fs-exit,
+  #fullscreen-toggle.is-fullscreen .fs-enter {
+    display: none;
+  }
+  #fullscreen-toggle.is-fullscreen .fs-exit {
+    display: block;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .clock .colon { animation: none; }
   }
@@ -126,6 +173,17 @@
   </a>
 </div>
 
+<!-- 全屏切换：与返回按钮同款样式，固定在右上角 -->
+<button id="fullscreen-toggle" type="button" aria-label="进入全屏" aria-pressed="false">
+  <svg class="fs-icon fs-enter" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>
+  </svg>
+  <svg class="fs-icon fs-exit" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/>
+  </svg>
+  <span id="fullscreen-label">进入全屏</span>
+</button>
+
 <div class="time-stage">
   <div class="clock" id="clock" role="timer" aria-live="off">
     <span id="clock-h">--</span><span class="colon">:</span><span id="clock-m">--</span><span class="colon">:</span><span id="clock-s">--</span>
@@ -134,6 +192,39 @@
 </div>
 
 <script src="../../assets/js/main.js" defer></script>
+<script>
+  /* =========================================================
+     全屏切换
+     ========================================================= */
+  (function () {
+    "use strict";
+
+    var button = document.getElementById("fullscreen-toggle");
+    var label = document.getElementById("fullscreen-label");
+    if (!button || !document.documentElement.requestFullscreen) return;
+
+    function sync() {
+      var active = !!document.fullscreenElement;
+      button.classList.toggle("is-fullscreen", active);
+      button.setAttribute("aria-pressed", active ? "true" : "false");
+      button.setAttribute("aria-label", active ? "退出全屏" : "进入全屏");
+      if (label) label.textContent = active ? "退出全屏" : "进入全屏";
+    }
+
+    button.addEventListener("click", function () {
+      if (document.fullscreenElement) {
+        if (document.exitFullscreen) {
+          document.exitFullscreen().catch(function () {});
+        }
+        return;
+      }
+      document.documentElement.requestFullscreen().catch(function () {});
+    });
+
+    document.addEventListener("fullscreenchange", sync);
+    sync();
+  })();
+</script>
 <script>
   /* =========================================================
      时钟：优先使用网络时间 API 校准，失败时回退系统时间
