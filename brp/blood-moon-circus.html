@@ -4,26 +4,16 @@
 <meta charset="utf-8">
 <title>自行车骑鹈鹕 · 血月马戏团</title>
 <style>
-  /* 窗口永远填满，画面永远居中 */
-  html,body{
-    margin:0;height:100%;overflow:hidden;background:#06050c;
-    display:flex;align-items:center;justify-content:center;
-  }
-
-  /* 固定 900×600 舞台，与 sunny-green-field.html 的 xMidYMid meet 等价 */
-  .viewport{
-    position:relative;
-    width:900px;height:600px;
-    flex:none;
-    transform-origin:center center;
-  }
+  html,body{margin:0;height:100%;overflow:hidden;background:#06050c}
+  /* 根 SVG：原生等比缩放，等价于 sunny-green-field.html 的 #stage */
+  #stage{display:block;width:100vw;height:100vh;background:#06050c}
 
   .scene{
-    position:absolute;inset:0;overflow:hidden;
+    position:relative;width:900px;height:600px;overflow:hidden;
     background:linear-gradient(#05040a 0%,#0e0815 40%,#180c16 68%,#231017 100%);
   }
 
-  #sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  #sky{position:absolute;inset:0;width:900px;height:600px;z-index:0}
   .star{animation:twinkle var(--d,4s) ease-in-out infinite alternate;
         animation-delay:var(--dl,0s)}
   @keyframes twinkle{from{opacity:var(--o,.8)}to{opacity:calc(var(--o,.8)*.12)}}
@@ -51,25 +41,22 @@
   .glow{animation:glow 3.2s ease-in-out infinite}
   @keyframes glow{0%,100%{opacity:.16}50%{opacity:.5}}
 
-  /* 鹈鹕角色：铺满整个 900×600 舞台，坐标系与 sunny-green-field.html 完全一致 */
-  .pelican{
-    position:absolute;inset:0;z-index:6;
-    pointer-events:none;
-    filter:drop-shadow(0 12px 30px rgba(0,0,0,.6));
-  }
-  .pelican svg{display:block;width:100%;height:100%}
+  /* 鹈鹕角色：严格铺满 900×600 场景，viewBox 与场景 1:1 */
+  .pelican{position:absolute;inset:0;width:900px;height:600px;z-index:6;
+    pointer-events:none;filter:drop-shadow(0 12px 30px rgba(0,0,0,.6))}
 </style>
 </head>
 <body>
-<div class="viewport" id="viewport">
-  <div class="scene" id="scene">
-    <svg id="sky" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice"></svg>
-    <div class="moon"><div class="halo"></div><div class="body"></div></div>
+<!-- 根舞台：preserveAspectRatio=meet 保证 3:2 永不拉伸，与晴天草地版机制一致 -->
+<svg id="stage" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet"
+     xmlns="http://www.w3.org/2000/svg">
+  <foreignObject x="0" y="0" width="900" height="600">
+    <div xmlns="http://www.w3.org/1999/xhtml" class="scene" id="scene">
+      <svg id="sky" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice"></svg>
+      <div class="moon"><div class="halo"></div><div class="body"></div></div>
 
-    <!-- ============ 鹈鹕骑车角色 ============ -->
-    <div class="pelican">
-      <svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet"
-           xmlns="http://www.w3.org/2000/svg">
+      <!-- ============ 鹈鹕骑车角色 ============ -->
+      <svg class="pelican" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet">
         <defs>
           <radialGradient id="stageLight">
             <stop offset="0%"   stop-color="#ffb35c" stop-opacity="0.30"/>
@@ -162,19 +149,10 @@
         </g>
       </svg>
     </div>
-  </div>
-</div>
+  </foreignObject>
+</svg>
 
 <script>
-/* ================= 等比缩放（等价 xMidYMid meet） ================= */
-const viewport = document.getElementById('viewport');
-function fit(){
-  const s = Math.min(window.innerWidth / 900, window.innerHeight / 600);
-  viewport.style.transform = `scale(${s})`;
-}
-window.addEventListener('resize', fit);
-fit();
-
 /* ================= 血月马戏团背景 ================= */
 const NS='http://www.w3.org/2000/svg';
 const W=1800;
@@ -297,12 +275,11 @@ layer('ground',130,(g,h)=>{
 (function () {
   "use strict";
 
-  /* 坐标系：900×600（与 sunny-green-field.html 完全相同） */
   const HIP_FAR   = { x: 378, y: 400 };
   const HIP_NEAR  = { x: 422, y: 400 };
   const THIGH     = 55;
   const SHIN      = 55;
-  const GROUND_Y  = 470;     /* 沙地表面 */
+  const GROUND_Y  = 470;
   const STRIDE    = 52;
   const LIFT      = 26;
   const WALK_SPEED = 3.0;
@@ -338,14 +315,11 @@ layer('ground',130,(g,h)=>{
     const raw = Math.hypot(dx, dy) || 0.0001;
     const d = Math.min(Math.max(raw, Math.abs(l1 - l2) + 0.01), l1 + l2 - 0.01);
     const ux = dx / raw, uy = dy / raw;
-
     const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
     const h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
     const bx = hx + a * ux, by = hy + a * uy;
-
     const k1x = bx - h * uy, k1y = by + h * ux;
     const k2x = bx + h * uy, k2y = by - h * ux;
-
     return (k1x > k2x) ? { x: k1x, y: k1y } : { x: k2x, y: k2y };
   }
 
@@ -353,12 +327,10 @@ layer('ground',130,(g,h)=>{
     const fx = hip.x - STRIDE * Math.cos(phase);
     const fy = GROUND_Y - LIFT * Math.max(0, Math.sin(phase));
     const k = solveIK(hip.x, hip.y, fx, fy, THIGH, SHIN);
-
     pathEl.setAttribute("d",
       `M${hip.x.toFixed(1)},${hip.y.toFixed(1)} ` +
       `L${k.x.toFixed(1)},${k.y.toFixed(1)} ` +
       `L${fx.toFixed(1)},${fy.toFixed(1)}`);
-
     footEl.setAttribute("cx", fx.toFixed(1));
     footEl.setAttribute("cy", (fy + 3).toFixed(1));
   }
