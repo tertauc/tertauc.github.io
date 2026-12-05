@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="NREL：运行在命令行里的轻量 Minecraft 启动器。支持全屏文本界面、版本隔离、微软登录、双下载源与命令栏。">
+<meta name="description" content="NREL：运行在终端里的轻量 Minecraft 启动器。全屏文本界面，支持简中、繁中、文言与 English，版本隔离、微软登录、官方源与 BMCLAPI 镜像。">
 <meta name="author" content="淂纛羙秹">
 <title>NREL · 淂纛羙秹</title>
 <meta id="meta-theme-color" name="theme-color" content="#ffffff">
@@ -141,16 +141,6 @@
     color: var(--accent);
     border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
     box-shadow: var(--shadow);
-  }
-
-  .nrel-ver {
-    padding: 2px 9px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    color: var(--accent-contrast);
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 999px;
   }
 
   .nrel-meta {
@@ -355,7 +345,7 @@
     border-radius: 10px;
   }
 
-  /* ---------- 命令表 ---------- */
+  /* ---------- 快捷键表 ---------- */
   .nrel-commands {
     overflow: hidden;
     background: var(--surface);
@@ -434,24 +424,23 @@
             <img class="nrel-icon" src="../../assets/images/icon-nrel.svg" alt="NREL 图标" width="78" height="78">
             <div>
               <h1>NREL</h1>
-              <p>运行在命令行里的轻量 Minecraft 启动器</p>
+              <p>运行在终端里的轻量 Minecraft 启动器</p>
             </div>
           </div>
 
           <p class="nrel-lead">
-            全屏文本界面，键盘与鼠标都能操作。版本管理、账户登录、下载源切换与命令栏一应俱全，
-            一个 <strong>nrel.exe</strong> 就能开玩。
+            全屏文本界面，键盘和鼠标都能操作。四套界面语言、版本隔离、微软登录与双下载源一应俱全，
+            关闭启动器后游戏仍会继续运行。
           </p>
 
           <div class="nrel-actions">
             <a class="nrel-btn nrel-btn--primary" id="download-btn"
-               href="https://github.com/tertauc/mc-nrel/releases/download/v0.13.1/nrel.exe">
+               href="https://github.com/tertauc/mc-nrel/releases" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <path d="M7 10l5 5 5-5M12 15V3"/>
               </svg>
               <span>下载最新版</span>
-              <span class="nrel-ver" id="download-version">v0.13.1</span>
             </a>
 
             <a class="nrel-btn nrel-btn--ghost" href="https://github.com/tertauc/mc-nrel"
@@ -464,9 +453,9 @@
           </div>
 
           <div class="nrel-meta">
-            <span>Windows 10 / 11</span>
+            <span>Windows / Linux</span>
             <span>需要已安装 Java</span>
-            <span>单文件 exe，无需安装</span>
+            <span>单文件，无需安装</span>
           </div>
         </div>
 
@@ -478,14 +467,14 @@
             <span class="term-title">nrel.exe — 主界面</span>
           </div>
           <div class="term-body">
-            <div class="term-head">NREL · Minecraft Launcher <span id="term-version">v0.13.1</span></div>
+            <div class="term-head">NREL · Minecraft Launcher</div>
             <div class="term-item is-active"><span class="caret">›</span> 启动游戏 <span class="hint">Enter</span></div>
-            <div class="term-item"><span class="caret">›</span> 选择版本 <span class="hint">/versions</span></div>
-            <div class="term-item"><span class="caret">›</span> 账户管理 <span class="hint">/account</span></div>
-            <div class="term-item"><span class="caret">›</span> 启动器设置 <span class="hint">/settings</span></div>
-            <div class="term-item"><span class="caret">›</span> 退出 <span class="hint">/quit</span></div>
+            <div class="term-item"><span class="caret">›</span> 选择版本</div>
+            <div class="term-item"><span class="caret">›</span> 账户管理</div>
+            <div class="term-item"><span class="caret">›</span> 启动器设置</div>
+            <div class="term-item"><span class="caret">›</span> 退出</div>
           </div>
-          <div class="term-foot">↑ ↓ 选择 &nbsp;·&nbsp; Enter 确认 &nbsp;·&nbsp; / 打开命令栏</div>
+          <div class="term-foot">↑ ↓ 选择 &nbsp;·&nbsp; Enter 确认</div>
         </div>
       </div>
     </div>
@@ -494,7 +483,7 @@
   <section class="nrel-section reveal">
     <div class="wrap">
       <h2>为什么是 NREL</h2>
-      <p class="nrel-section-lead">把启动器该做的事做扎实，不多塞一个用不到的功能。</p>
+      <p class="nrel-section-lead">启动器该做的事做扎实，用不到的东西一个不塞。</p>
 
       <div class="nrel-features">
         <div class="nrel-card">
@@ -504,18 +493,19 @@
             </svg>
           </span>
           <h3>全屏文本界面</h3>
-          <p>纯键盘也能完成全部操作，资源占用低，老电脑也能秒开。</p>
+          <p>键盘和鼠标都能操作，资源占用低，老机器也能秒开。</p>
         </div>
 
         <div class="nrel-card">
           <span class="nrel-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8"/>
-              <path d="M2 4h20v4H2zM12 12v5M12 17l2.5-2.5M12 17l-2.5-2.5"/>
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M3 12h18"/>
+              <path d="M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9s1.3-6.4 3.7-9z"/>
             </svg>
           </span>
-          <h3>版本一站式</h3>
-          <p>浏览全部正式版与快照，一键安装并启动，也能自动识别本地已装版本。</p>
+          <h3>多语言</h3>
+          <p>简体中文内置，繁體中文、文言与 English 从 <code>lang/</code> 目录加载；界面语言同时决定游戏内语言和 Wiki 站点。</p>
         </div>
 
         <div class="nrel-card">
@@ -524,18 +514,29 @@
               <path d="M12 2 2 7l10 5 10-5-10-5zM2 12l10 5 10-5M2 17l10 5 10-5"/>
             </svg>
           </span>
-          <h3>版本隔离</h3>
-          <p>每个版本使用独立游戏目录，存档、模组、配置互不影响，切版本不用备份。</p>
+          <h3>版本管理</h3>
+          <p>优先读本地缓存，打开后立即可用，后台再静默刷新；支持「全部 / 已安装 / 本地」筛选，并合并未列出的 UVMC 特供版本。</p>
         </div>
 
         <div class="nrel-card">
           <span class="nrel-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
+              <path d="M3 7a2 2 0 0 1 2-2h3.6l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            </svg>
+          </span>
+          <h3>版本隔离</h3>
+          <p>默认开启，每个版本使用独立的 <code>versions/&lt;版本ID&gt;</code> 目录，存档、模组、配置互不影响；关闭后共用 <code>.minecraft</code>。</p>
+        </div>
+
+        <div class="nrel-card">
+          <span class="nrel-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v10m0 0 4-4m-4 4-4-4"/>
+              <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
             </svg>
           </span>
           <h3>官方源 / 镜像源</h3>
-          <p>官方源与 BMCLAPI 镜像随时切换，国内网络也能把版本下得飞快。</p>
+          <p>官方源与 BMCLAPI 镜像随时切换，进度条平滑显示，下载可以取消。</p>
         </div>
 
         <div class="nrel-card">
@@ -546,17 +547,39 @@
             </svg>
           </span>
           <h3>离线 / 微软登录</h3>
-          <p>输入用户名即可离线开玩，也可以走微软设备码授权，登录状态本地保存。</p>
+          <p>离线输入用户名即可开玩；微软登录使用设备码授权，登录状态会保存。</p>
         </div>
 
         <div class="nrel-card">
           <span class="nrel-card-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 3 6 21"/>
+              <path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/>
+              <path d="M20.5 3.5V9H15"/>
             </svg>
           </span>
-          <h3>命令栏与多线程</h3>
-          <p>任意界面按 <code>/</code> 唤起命令；还能开多个线程，一边下载一边设置。</p>
+          <h3>后台更新</h3>
+          <p>版本列表、语言文件、更新检查与 GitHub 加速都在后台进行，不阻塞界面；更新可按设置自动安装或询问，装完自动重启。</p>
+        </div>
+
+        <div class="nrel-card">
+          <span class="nrel-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m8 5 11 7-11 7z"/>
+            </svg>
+          </span>
+          <h3>游戏独立进程</h3>
+          <p>关闭启动器后游戏继续运行，不会打断正在进行的存档。</p>
+        </div>
+
+        <div class="nrel-card">
+          <span class="nrel-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+              <path d="M14 3v6h6M8 13h8M8 17h5"/>
+            </svg>
+          </span>
+          <h3>日志</h3>
+          <p>记录在 <code>.nrel-cache/logs/</code>，包含启动、下载与异常退出；错误级日志会以 <code>[ERROR]</code> 在界面底部显示 3 秒。</p>
         </div>
       </div>
     </div>
@@ -569,41 +592,60 @@
       <div class="nrel-steps">
         <div class="nrel-step">
           <span class="nrel-step-num">1</span>
-          <h3>下载 nrel.exe</h3>
-          <p>点上面的「下载最新版」，得到一个单文件启动器。</p>
+          <h3>下载对应平台的文件</h3>
+          <p>前往 Releases 选择：Windows 用 <code>nrel-win-&lt;arch&gt;.exe</code>，Linux 用 <code>nrel-linux-&lt;arch&gt;</code>。</p>
         </div>
         <div class="nrel-step">
           <span class="nrel-step-num">2</span>
           <h3>放到任意目录</h3>
-          <p>例如 <code>D:\Games\NREL\</code>，双击 <code>nrel.exe</code> 运行。</p>
+          <p>例如 <code>D:\Games\NREL\</code>，直接运行 <code>nrel.exe</code>，无需安装。</p>
         </div>
         <div class="nrel-step">
           <span class="nrel-step-num">3</span>
-          <h3>选择版本并启动</h3>
-          <p>首次运行会自动生成配置与游戏目录，选好版本点启动即可。</p>
+          <h3>选择语言与版本</h3>
+          <p>首次启动先选界面语言，之后可在设置中切换；选好版本点启动即可。</p>
         </div>
       </div>
 
       <p class="nrel-note">
-        启动器不附带 Java，需自行安装。它会自动查找 <code>JAVA_HOME</code>、<code>PATH</code>
-        与常见安装目录，也可以在设置里手动指定。
+        启动器不附带 Java，需自行安装：它会依次查找 <code>JAVA_HOME</code>、<code>PATH</code>
+        与常见安装目录，也可以在设置中手动指定。macOS 的构建脚本与命名已就绪，但尚未实际测试。
       </p>
     </div>
   </section>
 
   <section class="nrel-section reveal">
     <div class="wrap">
-      <h2>常用命令</h2>
-      <p class="nrel-section-lead">在任意界面输入 <code>/</code> 打开命令栏，Enter 执行，Esc 取消。</p>
+      <h2>操作与快捷键</h2>
+      <p class="nrel-section-lead">主界面用方向键移动、Enter 确认；版本选择界面按 <code>F5</code> 刷新列表、<code>Tab</code> 切换筛选，点击版本直接启动。</p>
 
       <div class="nrel-commands">
-        <div class="nrel-cmd-row"><code>/versions</code><span>打开版本选择</span></div>
-        <div class="nrel-cmd-row"><code>/launch</code><span>启动当前选中的版本</span></div>
-        <div class="nrel-cmd-row"><code>/account</code><span>打开账户管理（离线 / 微软）</span></div>
-        <div class="nrel-cmd-row"><code>/thread new</code><span>新建启动器线程，下载与设置互不耽误</span></div>
-        <div class="nrel-cmd-row"><code>/settings</code><span>内存、下载源、Java、游戏目录等设置</span></div>
-        <div class="nrel-cmd-row"><code>/help</code><span>查看完整命令列表</span></div>
+        <div class="nrel-cmd-row"><code>F5</code><span>在版本选择界面刷新本地版本列表</span></div>
+        <div class="nrel-cmd-row"><code>Tab</code><span>切换「全部 / 已安装 / 本地」筛选</span></div>
+        <div class="nrel-cmd-row"><code>Esc</code><span>主界面不会退出，退出请选择「退出」</span></div>
       </div>
+
+      <p class="nrel-note">
+        设置中可以调整内存、Java 路径、下载源、版本隔离、更新模式与界面语言，也可以清理启动器缓存（保留日志）。
+      </p>
+    </div>
+  </section>
+
+  <section class="nrel-section reveal">
+    <div class="wrap">
+      <h2>运行与目录</h2>
+      <p class="nrel-section-lead">配置与缓存都放在启动器所在目录，卸载时删掉即可。</p>
+
+      <div class="nrel-commands">
+        <div class="nrel-cmd-row"><code>config.json</code><span>启动器配置</span></div>
+        <div class="nrel-cmd-row"><code>.minecraft</code><span>游戏目录（默认）</span></div>
+        <div class="nrel-cmd-row"><code>.nrel-cache</code><span>版本列表、语言文件、日志等缓存</span></div>
+        <div class="nrel-cmd-row"><code>.nrel-cache/logs/</code><span>每次启动一份日志，按时间命名</span></div>
+      </div>
+
+      <p class="nrel-note">
+        从源码构建需要 Rust 1.88 或更高版本：Windows 运行 <code>build.ps1</code>，Linux 运行 <code>build.sh</code>。
+      </p>
     </div>
   </section>
 </main>
