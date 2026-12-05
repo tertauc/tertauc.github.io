@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>自行车骑鹈鹕 · 血月马戏团</title>
+<style>
+  /* 窗口永远填满，画面永远居中 */
+  html,body{
+    margin:0;height:100%;overflow:hidden;background:#06050c;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  /* 固定 900×600 舞台，与 sunny-green-field.html 的 xMidYMid meet 等价 */
+  .viewport{
+    position:relative;
+    width:900px;height:600px;
+    flex:none;
+    transform-origin:center center;
+  }
+
+  .scene{
+    position:absolute;inset:0;overflow:hidden;
+    background:linear-gradient(#05040a 0%,#0e0815 40%,#180c16 68%,#231017 100%);
+  }
+
+  #sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .star{animation:twinkle var(--d,4s) ease-in-out infinite alternate;
+        animation-delay:var(--dl,0s)}
+  @keyframes twinkle{from{opacity:var(--o,.8)}to{opacity:calc(var(--o,.8)*.12)}}
+
+  .moon{position:absolute;right:15%;top:7%;width:150px;height:150px;z-index:1}
+  .moon .halo{position:absolute;inset:-130px;border-radius:50%;
+    background:radial-gradient(circle,rgba(226,52,44,.45),rgba(150,18,18,.16) 45%,transparent 70%);
+    animation:pulse 7s ease-in-out infinite}
+  .moon .body{position:absolute;inset:0;border-radius:50%;
+    background:radial-gradient(circle at 36% 30%,#ef6a5e,#b02a24 55%,#701413);
+    box-shadow:0 0 60px rgba(232,64,52,.55),0 0 160px rgba(170,20,20,.35);
+    animation:pulse 7s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.1);opacity:1}}
+
+  .layer{position:absolute;left:0;will-change:transform;backface-visibility:hidden}
+  .far{bottom:300px;z-index:2;animation:scroll 48s linear infinite}
+  .mid{bottom:210px;z-index:3;animation:scroll 19.2s linear infinite}
+  .near{bottom:110px;z-index:4;animation:scroll 8s linear infinite}
+  .ground{bottom:0;z-index:5;animation:scroll 8s linear infinite}
+  @keyframes scroll{from{transform:translate3d(0,0,0)}to{transform:translate3d(-1800px,0,0)}}
+
+  .bob{animation:bob 1.3s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+  .glow{animation:glow 3.2s ease-in-out infinite}
+  @keyframes glow{0%,100%{opacity:.16}50%{opacity:.5}}
+
+  /* 鹈鹕角色：铺满整个 900×600 舞台，坐标系与 sunny-green-field.html 完全一致 */
+  .pelican{
+    position:absolute;inset:0;z-index:6;
+    pointer-events:none;
+    filter:drop-shadow(0 12px 30px rgba(0,0,0,.6));
+  }
+  .pelican svg{display:block;width:100%;height:100%}
+</style>
+</head>
+<body>
+<div class="viewport" id="viewport">
+  <div class="scene" id="scene">
+    <svg id="sky" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice"></svg>
+    <div class="moon"><div class="halo"></div><div class="body"></div></div>
+
+    <!-- ============ 鹈鹕骑车角色 ============ -->
+    <div class="pelican">
+      <svg viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet"
+           xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="stageLight">
+            <stop offset="0%"   stop-color="#ffb35c" stop-opacity="0.30"/>
+            <stop offset="60%"  stop-color="#ff8a2a" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#ff8a2a" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="400" cy="470" rx="260" ry="16" fill="url(#stageLight)"/>
+
+        <!-- 远侧腿 -->
+        <g id="legFar">
+          <path id="legFarPath" fill="none" stroke="#c97a22" stroke-width="12"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse id="footFar" rx="17" ry="7" fill="#c97a22"/>
+        </g>
+
+        <!-- 鹈鹕上身 -->
+        <g id="pelicanBody">
+          <path d="M 262,332 L 192,306 L 218,340 L 190,366 L 268,360 Z" fill="#efe9db"/>
+          <ellipse cx="400" cy="340" rx="155" ry="92" fill="#f7f3ea"
+                   stroke="#e2dbcc" stroke-width="2" transform="rotate(-6 400 340)"/>
+          <ellipse cx="412" cy="374" rx="114" ry="42" fill="#e9e2d3" opacity="0.7"
+                   transform="rotate(-6 412 374)"/>
+          <path d="M 505,280 C 540,232 590,196 645,180"
+                fill="none" stroke="#f7f3ea" stroke-width="34" stroke-linecap="round"/>
+          <circle cx="650" cy="178" r="36" fill="#f7f3ea" stroke="#e2dbcc" stroke-width="2"/>
+          <path d="M 636,148 q 4,-14 16,-18" fill="none" stroke="#e2dbcc"
+                stroke-width="4" stroke-linecap="round"/>
+          <path d="M 674,196 Q 706,256 768,258 Q 828,256 848,186 Q 770,214 674,196 Z"
+                fill="#f4c364"/>
+          <path d="M 670,176 Q 760,166 852,170 Q 856,180 846,186 Q 760,190 672,196 Z"
+                fill="#f0a83e"/>
+          <path d="M 674,195 Q 762,188 846,185" fill="none" stroke="#d98d22" stroke-width="2"/>
+          <circle cx="666" cy="164" r="7.5" fill="#2a2a2a"/>
+          <circle cx="668" cy="162" r="2.5" fill="#ffffff"/>
+          <path d="M 322,344 Q 388,294 476,326 Q 452,384 358,390 Q 312,386 322,344 Z"
+                fill="#efe9dc" stroke="#e2dbcc" stroke-width="2"/>
+          <path d="M 344,344 Q 402,320 458,338" fill="none" stroke="#d6cec0"
+                stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+
+        <!-- 自行车 -->
+        <g id="bikeRig">
+          <g transform="translate(350,220)">
+            <circle r="38" fill="none" stroke="#242424" stroke-width="7"/>
+            <circle r="32" fill="none" stroke="#cfd8dd" stroke-width="2.5"/>
+            <g id="spokesBack"></g>
+            <circle r="5.5" fill="#9aa5ad"/>
+            <circle r="2" fill="#5d666c"/>
+          </g>
+          <g transform="translate(465,220)">
+            <circle r="38" fill="none" stroke="#242424" stroke-width="7"/>
+            <circle r="32" fill="none" stroke="#cfd8dd" stroke-width="2.5"/>
+            <g id="spokesFront"></g>
+            <circle r="5.5" fill="#9aa5ad"/>
+            <circle r="2" fill="#5d666c"/>
+          </g>
+          <path id="chain"
+                d="M350,228 L400,248 A14,14 0 0 1 400,262 L350,236 A8,8 0 0 1 350,228 Z"
+                fill="none" stroke="#767f86" stroke-width="4"
+                stroke-dasharray="7 4" stroke-linejoin="round"/>
+          <circle cx="400" cy="255" r="14" fill="#aab4bb" stroke="#77828a" stroke-width="2"/>
+          <circle cx="400" cy="255" r="5"  fill="#5d666c"/>
+          <circle cx="350" cy="220" r="7"  fill="#aab4bb" stroke="#77828a" stroke-width="2"/>
+          <g fill="none" stroke="#d94f4f" stroke-width="7" stroke-linecap="round">
+            <line x1="350" y1="220" x2="400" y2="255"/>
+            <line x1="350" y1="220" x2="378" y2="180"/>
+            <line x1="400" y1="255" x2="378" y2="180"/>
+            <line x1="400" y1="255" x2="446" y2="225"/>
+            <line x1="378" y1="180" x2="448" y2="175"/>
+            <line x1="448" y1="175" x2="446" y2="225"/>
+            <line x1="446" y1="225" x2="465" y2="220"/>
+          </g>
+          <path d="M 366,180 Q 378,174 392,180 Q 384,188 378,188 Q 370,188 366,180 Z" fill="#3b3b3b"/>
+          <line x1="378" y1="180" x2="379" y2="173" stroke="#9aa5ad" stroke-width="5" stroke-linecap="round"/>
+          <line x1="448" y1="175" x2="450" y2="160" stroke="#4a4a4a" stroke-width="5" stroke-linecap="round"/>
+          <line x1="428" y1="158" x2="470" y2="162" stroke="#4a4a4a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M 468,162 Q 560,186 656,194" fill="none" stroke="#8a5a30" stroke-width="2.6"/>
+          <path d="M 468,162 Q 560,186 656,194" fill="none" stroke="#c08a50" stroke-width="1.1"/>
+          <path d="M 400,255 Q 412,300 408,330" fill="none" stroke="#8a5a30"
+                stroke-width="2.2" stroke-dasharray="0"/>
+        </g>
+
+        <!-- 近侧腿 -->
+        <g id="legNear">
+          <path id="legNearPath" fill="none" stroke="#f0a83e" stroke-width="13"
+                stroke-linecap="round" stroke-linejoin="round"/>
+          <ellipse id="footNear" rx="19" ry="8" fill="#f0a83e"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 等比缩放（等价 xMidYMid meet） ================= */
+const viewport = document.getElementById('viewport');
+function fit(){
+  const s = Math.min(window.innerWidth / 900, window.innerHeight / 600);
+  viewport.style.transform = `scale(${s})`;
+}
+window.addEventListener('resize', fit);
+fit();
+
+/* ================= 血月马戏团背景 ================= */
+const NS='http://www.w3.org/2000/svg';
+const W=1800;
+const scene=document.getElementById('scene');
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd=mulberry32(20261205);
+
+function el(tag,attrs,parent){
+  const n=document.createElementNS(NS,tag);attrs=attrs||{};
+  for(const k in attrs)n.setAttribute(k,attrs[k]);
+  if(parent)parent.appendChild(n);return n;
+}
+
+/* 星空 */
+const sky=document.getElementById('sky');
+for(let i=0;i<72;i++){
+  const s=el('circle',{cx:(rnd()*900).toFixed(1),cy:(rnd()*600).toFixed(1),
+    r:(.6+rnd()*1.5).toFixed(2),fill:'#fff',class:'star'},sky);
+  s.style.setProperty('--o',(.25+rnd()*.7).toFixed(2));
+  s.style.setProperty('--d',(2.5+rnd()*5).toFixed(2)+'s');
+  s.style.setProperty('--dl',(-rnd()*7).toFixed(2)+'s');
+}
+
+function layer(cls,h,draw){
+  const d=document.createElement('div');
+  d.className='layer '+cls;
+  scene.appendChild(d);
+  const svg=el('svg',{width:W*3,height:h,viewBox:`0 0 ${W*3} ${h}`},d);
+  const tile=el('g');
+  draw(tile,h);
+  for(let i=0;i<3;i++){
+    const c=tile.cloneNode(true);
+    c.setAttribute('transform',`translate(${i*W} 0)`);
+    svg.appendChild(c);
+  }
+}
+
+/* 远景：帐篷 + 摩天轮 */
+layer('far',300,(g,h)=>{
+  const tent=(x,w,top)=>{
+    el('path',{d:`M${x} ${h} L${x+w/2} ${top} L${x+w} ${h} Z`,fill:'#1a0e22'},g);
+    for(let i=1;i<=5;i++){
+      const t=i/6;
+      el('line',{x1:x+w/2,y1:top,x2:x+w*t,y2:h,stroke:'#26132f','stroke-width':6,opacity:.5},g);
+    }
+    el('line',{x1:x+w/2,y1:top,x2:x+w/2,y2:top-28,stroke:'#1a0e22','stroke-width':3},g);
+    el('path',{d:`M${x+w/2} ${top-28} l30 9 l-30 9 Z`,fill:'#5c1626'},g);
+  };
+  tent(110,280,50);
+  tent(430,160,165);
+  tent(1400,240,80);
+  tent(1660,120,200);
+
+  const cx=920,cy=175,r=115;
+  const wheel=el('g',{stroke:'#1a0e22',fill:'none'},g);
+  el('circle',{cx,cy,r,'stroke-width':7},wheel);
+  el('circle',{cx,cy,r:r*.78,'stroke-width':3,opacity:.6},wheel);
+  el('line',{x1:cx,y1:cy-r,x2:cx,y2:cy+r,'stroke-width':3},wheel);
+  el('line',{x1:cx-r,y1:cy,x2:cx+r,y2:cy,'stroke-width':3},wheel);
+  el('line',{x1:cx-r*.7,y1:cy-r*.7,x2:cx+r*.7,y2:cy+r*.7,'stroke-width':3},wheel);
+  el('line',{x1:cx+r*.7,y1:cy-r*.7,x2:cx-r*.7,y2:cy+r*.7,'stroke-width':3},wheel);
+  el('line',{x1:cx,y1:cy,x2:cx-40,y2:h,'stroke-width':7},wheel);
+  el('line',{x1:cx,y1:cy,x2:cx+40,y2:h,'stroke-width':7},wheel);
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4;
+    el('circle',{cx:cx+Math.cos(a)*r,cy:cy+Math.sin(a)*r,r:9,fill:'#26132f',stroke:'none'},wheel);
+  }
+});
+
+/* 中景：观众席 */
+layer('mid',300,(g,h)=>{
+  el('rect',{x:0,y:200,width:W,height:h-200,fill:'#0d0714'},g);
+  el('line',{x1:0,y1:200,x2:W,y2:200,stroke:'#1d1028','stroke-width':3},g);
+  for(let x=46;x<W-20;x+=76){
+    const back=el('g',{class:'bob'},g);
+    back.style.animationDelay=(-rnd()*2).toFixed(2)+'s';
+    back.style.animationDuration=(1.1+rnd()*.8).toFixed(2)+'s';
+    el('circle',{cx:x,cy:178,r:16,fill:'#0d0714'},back);
+    el('path',{d:`M${x-30} 228 Q${x} 190 ${x+30} 228 Z`,fill:'#0d0714'},back);
+  }
+  for(let x=80;x<W-20;x+=76){
+    const front=el('g',{class:'bob'},g);
+    front.style.animationDelay=(-rnd()*2).toFixed(2)+'s';
+    front.style.animationDuration=(1.1+rnd()*.8).toFixed(2)+'s';
+    el('circle',{cx:x,cy:236,r:20,fill:'#08040d'},front);
+    el('path',{d:`M${x-38} 300 Q${x} 250 ${x+38} 300 Z`,fill:'#08040d'},front);
+  }
+});
+
+/* 近景：栅栏 + 路灯 */
+layer('near',260,(g,h)=>{
+  el('line',{x1:0,y1:150,x2:W,y2:150,stroke:'#07040b','stroke-width':6},g);
+  el('line',{x1:0,y1:205,x2:W,y2:205,stroke:'#07040b','stroke-width':6},g);
+  for(let x=0;x<W;x+=72){
+    el('line',{x1:x,y1:132,x2:x,y2:h,stroke:'#07040b','stroke-width':7},g);
+    el('path',{d:`M${x} 132 l10 -14 l10 14 Z`,fill:'#07040b'},g);
+  }
+  [260,980,1620].forEach(x=>{
+    el('line',{x1:x,y1:h,x2:x,y2:60,stroke:'#07040b','stroke-width':8},g);
+    el('path',{d:`M${x-16} 60 h32 l-6 -22 h-20 Z`,fill:'#0b0610'},g);
+    el('circle',{cx:x,cy:44,r:36,fill:'#ffc766',class:'glow'},g);
+    el('circle',{cx:x,cy:44,r:9,fill:'#ffe6b0',opacity:.85},g);
+  });
+});
+
+/* 地面：沙地 */
+layer('ground',130,(g,h)=>{
+  el('rect',{x:0,y:0,width:W,height:h,fill:'#2a1a13'},g);
+  el('line',{x1:0,y1:2,x2:W,y2:2,stroke:'#4a2c1c','stroke-width':4},g);
+  for(let i=0;i<90;i++){
+    const x=rnd()*W,y=14+rnd()*(h-20),len=20+rnd()*70;
+    el('line',{x1:x,y1:y,x2:x+len,y2:y,
+      stroke:'#33200f','stroke-width':(1+rnd()*2.5).toFixed(1),
+      opacity:(.3+rnd()*.5).toFixed(2)},g);
+  }
+});
+
+/* ================= 鹈鹕骑车动画 ================= */
+(function () {
+  "use strict";
+
+  /* 坐标系：900×600（与 sunny-green-field.html 完全相同） */
+  const HIP_FAR   = { x: 378, y: 400 };
+  const HIP_NEAR  = { x: 422, y: 400 };
+  const THIGH     = 55;
+  const SHIN      = 55;
+  const GROUND_Y  = 470;     /* 沙地表面 */
+  const STRIDE    = 52;
+  const LIFT      = 26;
+  const WALK_SPEED = 3.0;
+
+  function spokes(n, r1, r2) {
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2;
+      const b = a + 0.42;
+      s += `<line x1="${(Math.cos(a)*r1).toFixed(1)}" y1="${(Math.sin(a)*r1).toFixed(1)}" ` +
+           `x2="${(Math.cos(b)*r2).toFixed(1)}" y2="${(Math.sin(b)*r2).toFixed(1)}" ` +
+           `stroke="#aab4bb" stroke-width="2.2"/>`;
+    }
+    return s;
+  }
+
+  const spokeHTML = spokes(14, 7, 31) + `<circle cx="31" cy="0" r="3" fill="#e8b04b"/>`;
+  document.getElementById("spokesBack").innerHTML  = spokeHTML;
+  document.getElementById("spokesFront").innerHTML = spokeHTML;
+
+  const spokesBack  = document.getElementById("spokesBack");
+  const spokesFront = document.getElementById("spokesFront");
+  const legFarPath  = document.getElementById("legFarPath");
+  const legNearPath = document.getElementById("legNearPath");
+  const footFar     = document.getElementById("footFar");
+  const footNear    = document.getElementById("footNear");
+  const pelicanBody = document.getElementById("pelicanBody");
+  const bikeRig     = document.getElementById("bikeRig");
+  const chain       = document.getElementById("chain");
+
+  function solveIK(hx, hy, fx, fy, l1, l2) {
+    const dx = fx - hx, dy = fy - hy;
+    const raw = Math.hypot(dx, dy) || 0.0001;
+    const d = Math.min(Math.max(raw, Math.abs(l1 - l2) + 0.01), l1 + l2 - 0.01);
+    const ux = dx / raw, uy = dy / raw;
+
+    const a = (l1 * l1 - l2 * l2 + d * d) / (2 * d);
+    const h = Math.sqrt(Math.max(0, l1 * l1 - a * a));
+    const bx = hx + a * ux, by = hy + a * uy;
+
+    const k1x = bx - h * uy, k1y = by + h * ux;
+    const k2x = bx + h * uy, k2y = by - h * ux;
+
+    return (k1x > k2x) ? { x: k1x, y: k1y } : { x: k2x, y: k2y };
+  }
+
+  function updateLeg(pathEl, footEl, hip, phase) {
+    const fx = hip.x - STRIDE * Math.cos(phase);
+    const fy = GROUND_Y - LIFT * Math.max(0, Math.sin(phase));
+    const k = solveIK(hip.x, hip.y, fx, fy, THIGH, SHIN);
+
+    pathEl.setAttribute("d",
+      `M${hip.x.toFixed(1)},${hip.y.toFixed(1)} ` +
+      `L${k.x.toFixed(1)},${k.y.toFixed(1)} ` +
+      `L${fx.toFixed(1)},${fy.toFixed(1)}`);
+
+    footEl.setAttribute("cx", fx.toFixed(1));
+    footEl.setAttribute("cy", (fy + 3).toFixed(1));
+  }
+
+  let prev = performance.now();
+  let time = 0;
+  let chainOff = 0;
+
+  function frame(now) {
+    let dt = (now - prev) / 1000;
+    prev = now;
+    if (dt > 0.05) dt = 0.05;
+    time += dt;
+
+    const wheelDeg = time * 110;
+    spokesBack.setAttribute("transform",  `rotate(${wheelDeg.toFixed(2)})`);
+    spokesFront.setAttribute("transform", `rotate(${wheelDeg.toFixed(2)})`);
+
+    chainOff -= dt * 50;
+    chain.setAttribute("stroke-dashoffset", chainOff.toFixed(1));
+
+    const walkPhase = time * WALK_SPEED;
+    const bob = Math.sin(walkPhase * 2) * 5;
+
+    pelicanBody.setAttribute("transform", `translate(0,${bob.toFixed(2)})`);
+
+    const bikeBob = bob * 1.3 + Math.sin(time * 6) * 1.8;
+    bikeRig.setAttribute("transform", `translate(0,${bikeBob.toFixed(2)})`);
+
+    const hipFar  = { x: HIP_FAR.x,  y: HIP_FAR.y  + bob };
+    const hipNear = { x: HIP_NEAR.x, y: HIP_NEAR.y + bob };
+
+    updateLeg(legFarPath,  footFar,  hipFar,  walkPhase + Math.PI);
+    updateLeg(legNearPath, footNear, hipNear, walkPhase);
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
