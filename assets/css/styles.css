@@ -114,6 +114,8 @@ body {
     "微软雅黑", sans-serif;
   font-size: 16px;
   line-height: 1.7;
+  /* 避免末行只剩一个字（或一个字加标点） */
+  text-wrap: pretty;
   -webkit-font-smoothing: antialiased;
   transition: background-color 0.3s ease, color 0.3s ease;
 }
