@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NBT 附魔编辑器</title>
+<style>
+  :root{
+    --bg:#0f1115;--panel:#171a21;--panel2:#1d2129;--line:#2a2f3a;--line2:#39404d;
+    --text:#e6e9ef;--dim:#94a0b4;--accent:#6ea8fe;--ok:#3ddc97;--warn:#ffb454;--err:#ff6b6b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+  header{position:sticky;top:0;z-index:9;background:rgba(15,17,21,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 14px}
+  .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 0}
+  .title{font-weight:700;font-size:15px}
+  .grow{flex:1}
+  input,select,button{font:13px inherit;color:var(--text)}
+  input,select{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;outline:none}
+  input:focus,select:focus{border-color:var(--accent)}
+  button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer}
+  button:hover{border-color:var(--line2);color:#fff}
+  button.primary{background:#22406e;border-color:#35639f;color:#fff}
+  button.write{background:#5a2530;border-color:#8a3846;color:#fff}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .tag{font-size:12px;color:var(--dim)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#555}
+  .dot.ok{background:var(--ok);box-shadow:0 0 6px var(--ok)}
+  .dot.err{background:var(--err)}
+  main{max-width:1080px;margin:0 auto;padding:12px 14px 48px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+  .card > h2{margin:0 0 10px;font-size:12px;letter-spacing:.6px;color:var(--dim);text-transform:uppercase;font-weight:600}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  /* 物品卡 */
+  .item{display:flex;gap:12px;align-items:center;min-height:56px}
+  .item-name{font-size:20px;font-weight:700;letter-spacing:.3px}
+  .item-sub{font-size:12px;color:var(--dim);margin-top:2px}
+  .item-empty{color:var(--dim)}
+  /* 附魔 */
+  .lvl{display:flex;gap:6px;align-items:center}
+  .lvl input{width:72px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px;margin-top:10px;max-height:320px;overflow:auto;padding-right:4px}
+  .grid button{padding:6px 6px;font-size:12.5px;border-radius:8px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .grid button.on{background:#1f3a63;border-color:#35639f;color:#fff}
+  .sel{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;min-height:30px}
+  .chip{display:flex;align-items:center;gap:5px;background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:3px 4px 3px 10px;font-size:12.5px}
+  .chip input{width:52px;padding:2px 4px;text-align:center;border-radius:6px;background:#12161c}
+  .chip button{border:0;background:transparent;color:var(--dim);padding:0 4px;font-size:14px;line-height:1}
+  .chip button:hover{color:var(--err)}
+  /* 其他 */
+  .misc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  @media (max-width:720px){.misc{grid-template-columns:1fr}}
+  .misc input[type=text]{width:100%}
+  label.sw{display:flex;gap:7px;align-items:center;font-size:13px;color:var(--text)}
+  label.sw input{width:auto}
+  textarea{width:100%;min-height:220px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px;font:12.5px/1.55 Consolas,"Cascadia Mono",monospace;color:var(--text);resize:vertical;outline:none}
+  pre{margin:0;white-space:pre-wrap;word-break:break-word;font:12.5px/1.55 Consolas,"Cascadia Mono",monospace;max-height:300px;overflow:auto}
+  .outbox{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px;margin-top:8px}
+  details{margin-top:10px}
+  summary{cursor:pointer;color:var(--dim);font-size:12.5px}
+  .ok{color:var(--ok)}.err{color:var(--err)}.warn{color:var(--warn)}.dim{color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <span class="title">NBT 附魔编辑器</span>
+    <span class="grow"></span>
+    <span class="tag">接口</span>
+    <input id="base" style="width:230px" value="http://www.4c4g.org/nbtapi" spellcheck="false">
+    <span class="tag">Key</span>
+    <input id="key" style="width:220px" placeholder="/nbtapi key 拿到的 32 位" spellcheck="false">
+    <span id="dot" class="dot"></span>
+  </div>
+</header>
+
+<main>
+  <!-- ===== 读取 ===== -->
+  <div class="card">
+    <h2>1 · 读物品</h2>
+    <div class="row">
+      <select id="slot">
+        <option value="mainhand">主手</option>
+        <option value="offhand">副手</option>
+        <option value="armor.head">头盔</option>
+        <option value="armor.chest">胸甲</option>
+        <option value="armor.legs">护腿</option>
+        <option value="armor.feet">靴子</option>
+        <option value="hotbar.0">快捷栏 1</option>
+        <option value="hotbar.1">快捷栏 2</option>
+        <option value="hotbar.2">快捷栏 3</option>
+        <option value="hotbar.3">快捷栏 4</option>
+        <option value="hotbar.4">快捷栏 5</option>
+        <option value="hotbar.5">快捷栏 6</option>
+        <option value="hotbar.6">快捷栏 7</option>
+        <option value="hotbar.7">快捷栏 8</option>
+        <option value="hotbar.8">快捷栏 9</option>
+      </select>
+      <button id="btnRead" class="primary">读取</button>
+      <span class="tag" id="readHint"></span>
+    </div>
+    <div class="item" style="margin-top:10px">
+      <div style="flex:1">
+        <div class="item-name item-empty" id="itemName">还没读取物品</div>
+        <div class="item-sub" id="itemSub"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 附魔 ===== -->
+  <div class="card">
+    <h2>2 · 附魔（点名字就加上，再点取消）</h2>
+    <div class="row">
+      <span class="tag">新加的等级</span>
+      <div class="lvl">
+        <input id="lvl" type="number" value="255" min="1" max="255" step="1">
+        <button id="lvlAll" class="tag" style="padding:5px 8px">统一改成这个等级</button>
+      </div>
+      <span class="grow"></span>
+      <span class="tag" id="selCount">已选 0 个</span>
+      <button id="btnClearEnch">清空附魔</button>
+    </div>
+    <div class="grid" id="enchGrid"></div>
+    <div class="sel" id="selBox"></div>
+  </div>
+
+  <!-- ===== 其他 ===== -->
+  <div class="card">
+    <h2>3 · 其他（可选）</h2>
+    <div class="misc">
+      <div>
+        <label class="tag" for="cname">自定义名字（留空不改）</label>
+        <input id="cname" type="text" placeholder="例如：255 之剑">
+      </div>
+      <div>
+        <label class="tag" for="lore1">第一行描述（留空不改）</label>
+        <input id="lore1" type="text" placeholder="例如：服务器专属">
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="sw"><input type="checkbox" id="unbreak"><span>不可破坏</span></label>
+      <label class="sw"><input type="checkbox" id="fulldura"><span>满耐久</span></label>
+      <label class="sw"><input type="checkbox" id="glint"><span>附魔光效</span></label>
+      <label class="sw" style="margin-left:auto"><input type="checkbox" id="dryRun" checked><span>先预览不写入</span></label>
+    </div>
+  </div>
+
+  <!-- ===== 执行 ===== -->
+  <div class="card">
+    <h2>4 · 写入</h2>
+    <div class="row">
+      <button id="btnPreview">预览（dryRun）</button>
+      <button id="btnWrite" class="write">写入背包</button>
+      <span class="tag" id="msg"></span>
+    </div>
+    <div class="outbox"><pre id="out">读取物品后，这里显示结果。</pre></div>
+    <details>
+      <summary>高级：直接看/改 components JSON</summary>
+      <textarea id="json" spellcheck="false" style="margin-top:8px"></textarea>
+      <div class="row" style="margin-top:6px">
+        <button id="btnReset" class="tag">还原成读到的值</button>
+        <span class="tag">手工改这里的 JSON 会覆盖上面的表单设置</span>
+      </div>
+    </details>
+  </div>
+</main>
+
+<script>
+// ===================== 数据 =====================
+const ENCH = [
+  ['protection','保护'],['fire_protection','火焰保护'],['feather_falling','摔落保护'],
+  ['blast_protection','爆炸保护'],['projectile_protection','弹射物保护'],['respiration','水下呼吸'],
+  ['aqua_affinity','水下速掘'],['thorns','荆棘'],['depth_strider','深海探索者'],
+  ['frost_walker','冰霜行者'],['soul_speed','灵魂疾行'],['swift_sneak','迅捷潜行'],
+  ['binding_curse','绑定诅咒'],['vanishing_curse','消失诅咒'],
+  ['sharpness','锋利'],['smite','亡灵杀手'],['bane_of_arthropods','节肢杀手'],
+  ['knockback','击退'],['fire_aspect','火焰附加'],['looting','抢夺'],['sweeping_edge','横扫之刃'],
+  ['efficiency','效率'],['silk_touch','精准采集'],['unbreaking','耐久'],['fortune','时运'],
+  ['power','力量'],['punch','冲击'],['flame','火矢'],['infinity','无限'],
+  ['luck_of_the_sea','海之眷顾'],['lure','饵钓'],
+  ['loyalty','忠诚'],['impaling','穿刺'],['riptide','激流'],['channeling','引雷'],
+  ['multishot','多重射击'],['quick_charge','快速装填'],['piercing','穿透'],
+  ['density','密度'],['breach','破甲'],['wind_burst','风爆'],
+  ['mending','经验修补']
+];
+
+const ITEM_CN = {
+  netherite_sword:'下界合金剑',diamond_sword:'钻石剑',iron_sword:'铁剑',golden_sword:'金剑',
+  stone_sword:'石剑',wooden_sword:'木剑',
+  netherite_axe:'下界合金斧',diamond_axe:'钻石斧',iron_axe:'铁斧',golden_axe:'金斧',stone_axe:'石斧',wooden_axe:'木斧',
+  netherite_pickaxe:'下界合金镐',diamond_pickaxe:'钻石镐',iron_pickaxe:'铁镐',golden_pickaxe:'金镐',stone_pickaxe:'石镐',wooden_pickaxe:'木镐',
+  netherite_shovel:'下界合金锹',diamond_shovel:'钻石锹',iron_shovel:'铁锹',golden_shovel:'金锹',stone_shovel:'石锹',wooden_shovel:'木锹',
+  netherite_hoe:'下界合金锄',diamond_hoe:'钻石锄',iron_hoe:'铁锄',golden_hoe:'金锄',stone_hoe:'石锄',wooden_hoe:'木锄',
+  netherite_helmet:'下界合金头盔',diamond_helmet:'钻石头盔',iron_helmet:'铁头盔',golden_helmet:'金头盔',chainmail_helmet:'锁链头盔',leather_helmet:'皮革帽子',turtle_helmet:'海龟壳',
+  netherite_chestplate:'下界合金胸甲',diamond_chestplate:'钻石胸甲',iron_chestplate:'铁胸甲',golden_chestplate:'金胸甲',chainmail_chestplate:'锁链胸甲',leather_chestplate:'皮革外套',
+  netherite_leggings:'下界合金护腿',diamond_leggings:'钻石护腿',iron_leggings:'铁护腿',golden_leggings:'金护腿',chainmail_leggings:'锁链护腿',leather_leggings:'皮革裤子',
+  netherite_boots:'下界合金靴子',diamond_boots:'钻石靴子',iron_boots:'铁靴子',golden_boots:'金靴子',chainmail_boots:'锁链靴子',leather_boots:'皮革靴子',
+  bow:'弓',crossbow:'弩',trident:'三叉戟',mace:'重锤',shield:'盾牌',elytra:'鞘翅',
+  arrow:'箭',spectral_arrow:'光灵箭',tipped_arrow:'药箭',
+  totem_of_undying:'不死图腾',ender_pearl:'末影珍珠',ender_eye:'末影之眼',
+  golden_apple:'金苹果',enchanted_golden_apple:'附魔金苹果',bread:'面包',cooked_beef:'牛排',
+  potion:'药水',splash_potion:'喷溅药水',lingering_potion:'滞留药水',
+  diamond:'钻石',netherite_ingot:'下界合金锭',netherite_scrap:'远古残骸碎片',iron_ingot:'铁锭',gold_ingot:'金锭',
+  emerald:'绿宝石',lapis_lazuli:'青金石',redstone:'红石',coal:'煤炭',charcoal:'木炭',quartz:'下界石英',amethyst_shard:'紫水晶碎片',
+  diamond_block:'钻石块',netherite_block:'下界合金块',iron_block:'铁块',gold_block:'金块',emerald_block:'绿宝石块',
+  obsidian:'黑曜石',crying_obsidian:'哭泣的黑曜石',bedrock:'基岩',ancient_debris:'远古残骸',
+  end_crystal:'末影水晶',respawn_anchor:'重生锚',glowstone:'荧石',shulker_box:'潜影盒',ender_chest:'末影箱',
+  cobblestone:'圆石',stone:'石头',dirt:'泥土',grass_block:'草方块',sand:'沙子',gravel:'沙砾',
+  oak_log:'橡木原木',oak_planks:'橡木木板',glass:'玻璃',torch:'火把',crafting_table:'工作台',
+  enchanted_book:'附魔书',book:'书',name_tag:'命名牌',saddle:'鞍',
+  fishing_rod:'钓鱼竿',flint_and_steel:'打火石',shears:'剪刀',bucket:'桶',water_bucket:'水桶',lava_bucket:'熔岩桶',
+  firework_rocket:'烟花火箭',tnt:'TNT',end_stone:'末地石',netherrack:'下界岩'
+};
+
+// ===================== 状态 =====================
+const S = { base:'http://www.4c4g.org/nbtapi', key:'', slot:'mainhand', raw:null, sel:new Map(), manual:false };
+
+const $ = (id) => document.getElementById(id);
+const pretty = (o) => JSON.stringify(o, null, 2);
+
+function setMsg(text, cls) {
+  const el = $('msg');
+  el.textContent = text || '';
+  el.className = 'tag ' + (cls || '');
+}
+function setDot(ok) { $('dot').className = 'dot ' + (ok ? 'ok' : 'err'); }
+
+function itemDisplayName(item) {
+  if (!item) return '';
+  const comps = item.components || {};
+  const cn = comps['minecraft:custom_name'];
+  if (cn && typeof cn === 'object' && cn.text) return '\u300c' + cn.text + '\u300d';
+  if (typeof cn === 'string' && cn) return '\u300c' + cn + '\u300d';
+  const id = String(item.id || '').replace('minecraft:', '');
+  return ITEM_CN[id] || id;
+}
+
+// ===================== 附魔渲染 =====================
+function renderGrid() {
+  const box = $('enchGrid');
+  box.innerHTML = '';
+  ENCH.forEach(([id, cn]) => {
+    const b = document.createElement('button');
+    b.textContent = cn;
+    b.title = 'minecraft:' + id;
+    b.dataset.id = id;
+    if (S.sel.has(id)) b.classList.add('on');
+    b.addEventListener('click', () => toggleEnch(id));
+    box.appendChild(b);
+  });
+}
+
+function renderSel() {
+  const box = $('selBox');
+  box.innerHTML = '';
+  const ids = Array.from(S.sel.keys());
+  $('selCount').textContent = '已选 ' + ids.length + ' 个';
+  if (!ids.length) {
+    const s = document.createElement('span');
+    s.className = 'tag';
+    s.textContent = '还没选附魔';
+    box.appendChild(s);
+    return;
+  }
+  ids.forEach(id => {
+    const cn = (ENCH.find(e => e[0] === id) || [id, id])[1];
+    const chip = document.createElement('span');
+    chip.className = 'chip';
+    const nameSpan = document.createElement('span');
+    nameSpan.textContent = cn;
+    const lv = document.createElement('input');
+    lv.type = 'number';
+    lv.min = '1';
+    lv.value = String(S.sel.get(id));
+    lv.addEventListener('input', () => {
+      const v = parseInt(lv.value, 10);
+      if (v > 0) S.sel.set(id, v);
+    });
+    const del = document.createElement('button');
+    del.textContent = '×';
+    del.title = '移除';
+    del.addEventListener('click', () => toggleEnch(id));
+    chip.appendChild(nameSpan);
+    chip.appendChild(lv);
+    chip.appendChild(del);
+    box.appendChild(chip);
+  });
+}
+
+function toggleEnch(id) {
+  if (S.sel.has(id)) S.sel.delete(id);
+  else S.sel.set(id, Math.max(1, parseInt($('lvl').value, 10) || 255));
+  S.manual = false;
+  renderGrid();
+  renderSel();
+  syncJson();
+}
+
+function syncJson() {
+  if (S.manual) return;
+  const comps = buildComponents();
+  $('json').value = pretty(comps);
+}
+
+function buildComponents() {
+  const comps = {};
+  if (S.sel.size) {
+    const e = {};
+    S.sel.forEach((v, k) => { e['minecraft:' + k] = v; });
+    comps['minecraft:enchantments'] = e;
+  }
+  const cn = $('cname').value.trim();
+  if (cn) comps['minecraft:custom_name'] = { text: cn, color: 'red', italic: false };
+  const lore = $('lore1').value.trim();
+  if (lore) comps['minecraft:lore'] = [{ text: lore, color: 'gray', italic: false }];
+  if ($('unbreak').checked) comps['minecraft:unbreakable'] = {};
+  if ($('fulldura').checked) comps['minecraft:damage'] = 0;
+  if ($('glint').checked) comps['minecraft:enchantment_glint_override'] = true;
+  if (S.origEnchCleared) comps['minecraft:enchantments'] = null;
+  return comps;
+}
+
+// ===================== 请求 =====================
+async function api(path, opts) {
+  const o = opts || {};
+  const url = S.base.replace(/\/+$/, '') + path;
+  const headers = { 'Content-Type': 'application/json' };
+  if (S.key) headers['X-Api-Key'] = S.key;
+  try {
+    const res = await fetch(url, { method: o.method || 'GET', headers, body: o.body });
+    const text = await res.text();
+    let body;
+    try { body = JSON.parse(text); } catch (e) { body = { ok:false, error:'非 JSON 返回：' + text.slice(0,150) }; }
+    setDot(res.ok && body.ok !== false);
+    return { status: res.status, body };
+  } catch (e) {
+    setDot(false);
+    throw new Error('连不上接口：' + e.message);
+  }
+}
+
+async function readItem() {
+  S.base = $('base').value.trim() || S.base;
+  S.key = $('key').value.trim();
+  S.slot = $('slot').value;
+  setMsg('读取中…');
+  const { status, body } = await api('/item?slot=' + encodeURIComponent(S.slot));
+  if (status !== 200 || !body.ok) { setMsg(body.error || ('HTTP ' + status), 'err'); $('out').textContent = pretty(body); return; }
+  if (body.empty) {
+    S.raw = null; S.sel.clear();
+    $('itemName').textContent = '这个槽位是空的';
+    $('itemName').classList.add('item-empty');
+    $('itemSub').textContent = '';
+    renderGrid(); renderSel(); S.origEnchCleared = false; syncJson();
+    setMsg('槽位空的', 'warn');
+    $('out').textContent = pretty(body);
+    return;
+  }
+  S.raw = body.item;
+  const comps = body.item.components || {};
+  S.sel.clear();
+  const ench = comps['minecraft:enchantments'] || {};
+  Object.keys(ench).forEach(k => {
+    S.sel.set(String(k).replace('minecraft:', ''), ench[k]);
+  });
+  S.origEnchCleared = false;
+  S.manual = false;
+
+  const cn = comps['minecraft:custom_name'];
+  $('cname').value = (cn && typeof cn === 'object' && cn.text) ? cn.text : (typeof cn === 'string' ? cn : '');
+  const lore = comps['minecraft:lore'];
+  $('lore1').value = (Array.isArray(lore) && lore[0] && lore[0].text) ? lore[0].text : '';
+  $('unbreak').checked = !!comps['minecraft:unbreakable'];
+  $('fulldura').checked = comps['minecraft:damage'] === 0 && ('minecraft:damage' in comps);
+  $('glint').checked = !!comps['minecraft:enchantment_glint_override'];
+
+  $('itemName').textContent = itemDisplayName(S.raw);
+  $('itemName').classList.remove('item-empty');
+  $('itemSub').textContent = S.raw.id + ' × ' + (S.raw.count || 1) +
+      ' · 槽位 ' + body.slotName + ' · 组件 ' + Object.keys(comps).length + ' 个';
+  renderGrid(); renderSel(); syncJson();
+  $('out').textContent = pretty(S.raw);
+  setMsg('读取成功', 'ok');
+}
+
+async function submit(write) {
+  S.base = $('base').value.trim() || S.base;
+  S.key = $('key').value.trim();
+  S.slot = $('slot').value;
+  if (!S.key) { setMsg('先填 key（游戏里 /nbtapi key）', 'warn'); return; }
+  let comps;
+  if (S.manual) {
+    try { comps = JSON.parse($('json').value || '{}'); }
+    catch (e) { setMsg('JSON 有错：' + e.message, 'err'); return; }
+  } else {
+    comps = buildComponents();
+  }
+  if (!Object.keys(comps).length && !S.origEnchCleared) { setMsg('什么都没改', 'warn'); return; }
+  setMsg(write ? '写入中…' : '预览中…');
+  const { status, body } = await api('/components', {
+    method:'POST',
+    body: JSON.stringify({ slot:S.slot, components:comps, dryRun: !write })
+  });
+  $('out').textContent = pretty(body);
+  if (status === 200 && body.ok) {
+    if (write && body.item) {
+      S.raw = body.item;
+      $('itemName').textContent = itemDisplayName(S.raw);
+      $('itemSub').textContent = S.raw.id + ' × ' + (S.raw.count || 1) + ' · 已写入';
+    }
+    setMsg(write ? '已写入背包 ✓' : '预览通过，没写入', 'ok');
+  } else {
+    setMsg(body.error || ('HTTP ' + status), 'err');
+  }
+}
+
+// ===================== 绑定 =====================
+$('btnRead').addEventListener('click', () => readItem().catch(e => setMsg(e.message, 'err')));
+$('slot').addEventListener('change', () => { if (S.key) readItem().catch(()=>{}); });
+$('btnPreview').addEventListener('click', () => submit(false).catch(e => setMsg(e.message, 'err')));
+$('btnWrite').addEventListener('click', () => {
+  if (!confirm('确定写入背包吗？物品类型和数量不会变。')) return;
+  submit(true).catch(e => setMsg(e.message, 'err'));
+});
+$('btnClearEnch').addEventListener('click', () => {
+  S.sel.clear(); S.origEnchCleared = true; S.manual = false;
+  renderGrid(); renderSel(); syncJson();
+});
+$('lvlAll').addEventListener('click', () => {
+  const v = Math.max(1, parseInt($('lvl').value, 10) || 255);
+  S.sel.forEach((_, k) => S.sel.set(k, v));
+  renderSel(); syncJson();
+});
+['cname','lore1','unbreak','fulldura','glint'].forEach(id => {
+  $(id).addEventListener('input', () => { S.manual = false; syncJson(); });
+  $(id).addEventListener('change', () => { S.manual = false; syncJson(); });
+});
+$('json').addEventListener('input', () => { S.manual = true; });
+$('btnReset').addEventListener('click', () => {
+  S.manual = false;
+  if (S.raw) {
+    S.sel.clear();
+    const ench = (S.raw.components || {})['minecraft:enchantments'] || {};
+    Object.keys(ench).forEach(k => S.sel.set(String(k).replace('minecraft:', ''), ench[k]));
+    renderGrid(); renderSel();
+  }
+  syncJson();
+});
+
+renderGrid();
+renderSel();
+</script>
+</body>
+</html>
