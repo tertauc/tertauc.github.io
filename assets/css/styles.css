@@ -602,6 +602,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .footer-inner p { margin: 0; }
 
+/* 黑白脑形图标：深色模式下反色，保证在深色背景上可见 */
+[data-theme="dark"] .bf-brain { filter: invert(1); }
+
 /* ========================= 版本下载页 ========================= */
 .pack-hero {
   padding: 40px 0 8px;
@@ -1043,7 +1046,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
