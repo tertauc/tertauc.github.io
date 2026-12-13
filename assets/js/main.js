@@ -261,10 +261,6 @@
     revealTargets.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
-  /* ---------------- 页脚年份 ---------------- */
-  var yearEl = document.getElementById("year");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
   /* ---------------- 页脚：随滚动出现，到底后贴住视口底部 ---------------- */
   var footer = document.querySelector(".site-footer");
   if (footer) {

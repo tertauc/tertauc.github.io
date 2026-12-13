@@ -598,6 +598,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .footer-inner {
   color: var(--text-muted);
   font-size: 14px;
+  text-align: center;
 }
 .footer-inner p { margin: 0; }
 
