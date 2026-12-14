@@ -280,4 +280,192 @@
     window.addEventListener("load", syncFooterSpace);
     syncFooterSpace();
   }
+
+  /* ---------------- 页脚名言：随机展示、右键菜单与复制提示 ---------------- */
+  var sentenceEl = document.getElementById("footer-sentence");
+  var sentencePool = window.FOOTER_SENTENCES;
+
+  function pickSentence(except) {
+    if (!sentencePool || !sentencePool.length) return "";
+    if (sentencePool.length === 1) return sentencePool[0];
+    var next = sentencePool[0];
+    while (next === except) {
+      next = sentencePool[Math.floor(Math.random() * sentencePool.length)];
+    }
+    return next;
+  }
+
+  if (sentenceEl) {
+    sentenceEl.textContent = pickSentence("") || sentenceEl.textContent;
+
+    var sentenceMenu = null;
+    var sentenceToast = null;
+    var toastTimer = null;
+    var menuTimer = null;
+    var pressTimer = null;
+    var longPressed = false;
+
+    function ensureMenu() {
+      if (sentenceMenu) return;
+      sentenceMenu = document.createElement("div");
+      sentenceMenu.className = "sentence-menu";
+      sentenceMenu.setAttribute("role", "menu");
+      sentenceMenu.hidden = true;
+
+      [["copy", "复制"], ["shuffle", "换一个"]].forEach(function (item) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "sentence-menu-item";
+        btn.setAttribute("role", "menuitem");
+        btn.dataset.action = item[0];
+        btn.textContent = item[1];
+        sentenceMenu.appendChild(btn);
+      });
+
+      document.body.appendChild(sentenceMenu);
+
+      sentenceMenu.addEventListener("click", function (e) {
+        var btn = e.target.closest(".sentence-menu-item");
+        if (!btn) return;
+        hideMenu();
+        if (btn.dataset.action === "copy") {
+          copyText(sentenceEl.textContent);
+          showToast("复制成功");
+        } else {
+          sentenceEl.textContent = pickSentence(sentenceEl.textContent);
+        }
+      });
+    }
+
+    function showMenu(x, y) {
+      ensureMenu();
+      clearTimeout(menuTimer);
+      sentenceMenu.hidden = false;
+      sentenceMenu.classList.remove("is-open");
+      sentenceMenu.style.left = "0px";
+      sentenceMenu.style.top = "0px";
+
+      /* 边界判断：先尝试右下展开，超出则翻到反方向，最后再夹在视口内 */
+      var pad = 8;
+      var mw = sentenceMenu.offsetWidth;
+      var mh = sentenceMenu.offsetHeight;
+      var left = x + 2;
+      var top = y + 2;
+      if (left + mw + pad > window.innerWidth) left = x - mw - 2;
+      if (top + mh + pad > window.innerHeight) top = y - mh - 2;
+      left = Math.max(pad, Math.min(left, window.innerWidth - mw - pad));
+      top = Math.max(pad, Math.min(top, window.innerHeight - mh - pad));
+
+      sentenceMenu.style.left = left + "px";
+      sentenceMenu.style.top = top + "px";
+
+      void sentenceMenu.offsetWidth;
+      sentenceMenu.classList.add("is-open");
+    }
+
+    function hideMenu() {
+      if (!sentenceMenu || sentenceMenu.hidden) return;
+      sentenceMenu.classList.remove("is-open");
+      clearTimeout(menuTimer);
+      menuTimer = setTimeout(function () {
+        sentenceMenu.hidden = true;
+      }, 150);
+    }
+
+    function fallbackCopy(text) {
+      var area = document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.left = "-9999px";
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand("copy"); } catch (e) { /* 复制失败时保持静默 */ }
+      document.body.removeChild(area);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function () { fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function showToast(text) {
+      if (!sentenceToast) {
+        sentenceToast = document.createElement("div");
+        sentenceToast.className = "sentence-toast";
+        sentenceToast.setAttribute("role", "status");
+        document.body.appendChild(sentenceToast);
+      }
+
+      sentenceToast.textContent = text;
+      sentenceToast.classList.remove("is-visible");
+      sentenceToast.style.left = "0px";
+      sentenceToast.style.top = "0px";
+
+      var rect = sentenceEl.getBoundingClientRect();
+      var half = sentenceToast.offsetWidth / 2;
+      var center = rect.left + rect.width / 2;
+      center = Math.max(8 + half, Math.min(center, window.innerWidth - 8 - half));
+
+      sentenceToast.style.left = center + "px";
+      sentenceToast.style.top = Math.max(8, rect.top - 10) + "px";
+      void sentenceToast.offsetWidth;
+      sentenceToast.classList.add("is-visible");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () {
+        sentenceToast.classList.remove("is-visible");
+      }, 1600);
+    }
+
+    sentenceEl.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      showMenu(e.clientX, e.clientY);
+    });
+
+    /* 移动端长按：500ms 后在触点位置打开菜单 */
+    sentenceEl.addEventListener("touchstart", function (e) {
+      if (e.touches.length !== 1) return;
+      var touch = e.touches[0];
+      longPressed = false;
+      clearTimeout(pressTimer);
+      pressTimer = setTimeout(function () {
+        longPressed = true;
+        showMenu(touch.clientX, touch.clientY);
+      }, 500);
+    }, { passive: true });
+
+    sentenceEl.addEventListener("touchmove", function () {
+      clearTimeout(pressTimer);
+    }, { passive: true });
+
+    sentenceEl.addEventListener("touchend", function (e) {
+      clearTimeout(pressTimer);
+      if (longPressed) {
+        e.preventDefault();
+        longPressed = false;
+      }
+    }, { passive: false });
+
+    sentenceEl.addEventListener("touchcancel", function () {
+      clearTimeout(pressTimer);
+      longPressed = false;
+    }, { passive: true });
+
+    document.addEventListener("pointerdown", function (e) {
+      if (sentenceMenu && !sentenceMenu.hidden && !sentenceMenu.contains(e.target)) {
+        hideMenu();
+      }
+    }, true);
+
+    window.addEventListener("scroll", hideMenu, { passive: true });
+    window.addEventListener("resize", hideMenu);
+    window.addEventListener("blur", hideMenu);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") hideMenu();
+    });
+  }
 })();

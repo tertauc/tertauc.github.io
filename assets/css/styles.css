@@ -602,6 +602,87 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .footer-inner p { margin: 0; }
 
+/* 页脚名言：由自定义菜单接管右键与长按，禁用文字选择 */
+#footer-sentence {
+  cursor: context-menu;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* 名言的自定义右键菜单 */
+.sentence-menu {
+  position: fixed;
+  z-index: 300;
+  min-width: 128px;
+  padding: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-hover);
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+  transform-origin: top left;
+  pointer-events: none;
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+.sentence-menu.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.sentence-menu-item {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--text);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.sentence-menu-item:hover,
+.sentence-menu-item:focus-visible {
+  outline: none;
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* 复制成功提示：聊天对话框样式，尖角朝下 */
+.sentence-toast {
+  position: fixed;
+  z-index: 320;
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  color: var(--accent-contrast);
+  white-space: nowrap;
+  background: var(--accent);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -100%) scale(0.94);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.sentence-toast::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 2px;
+  transform: translateX(-50%) rotate(45deg);
+}
+.sentence-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, -100%) scale(1);
+}
+
 /* 黑白脑形图标：深色模式下反色，保证在深色背景上可见 */
 [data-theme="dark"] .bf-brain { filter: invert(1); }
 

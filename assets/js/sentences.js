@@ -1501,9 +1501,3 @@ var FOOTER_SENTENCES = [
   "You can't cross the sea merely by standing and staring at the water.",
   "A friend is someone who knows all about you and still loves you.",
 ];
-
-(function () {
-  var el = document.getElementById("footer-sentence");
-  if (!el || !FOOTER_SENTENCES.length) return;
-  el.textContent = FOOTER_SENTENCES[Math.floor(Math.random() * FOOTER_SENTENCES.length)];
-})();
