@@ -289,7 +289,7 @@
   function pickSentence(except) {
     if (!sentencePool || !sentencePool.length) return "";
     if (sentencePool.length === 1) return sentencePool[0];
-    var next = sentencePool[0];
+    var next = sentencePool[Math.floor(Math.random() * sentencePool.length)];
     while (next === except) {
       next = sentencePool[Math.floor(Math.random() * sentencePool.length)];
     }
