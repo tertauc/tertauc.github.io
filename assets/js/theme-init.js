@@ -14,3 +14,30 @@
   root.setAttribute("data-theme-mode", mode);
   root.classList.add("js");
 })();
+
+/* 彩蛋：12 月自动把网站图标换成戴圣诞帽的版本 */
+(function () {
+  if (new Date().getMonth() !== 11) return;
+
+  function toSanta(src) {
+    return src ? src.replace("tertauc.png", "tertauc-with-santa-hat.png") : src;
+  }
+
+  var icon = document.querySelector('link[rel~="icon"]');
+  if (icon) icon.setAttribute("href", toSanta(icon.getAttribute("href")));
+
+  function swapImages() {
+    Array.prototype.forEach.call(
+      document.querySelectorAll('img[src*="tertauc.png"]'),
+      function (img) {
+        img.setAttribute("src", toSanta(img.getAttribute("src")));
+      }
+    );
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", swapImages);
+  } else {
+    swapImages();
+  }
+})();
